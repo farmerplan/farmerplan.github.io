@@ -778,14 +778,13 @@
     </section>
 
     <p class="footer-note" data-i18n="footerNote">
-      FarmerPlan • ข้อมูลผลผลิตและระยะปลูกเป็นค่าเฉลี่ยเบื้องต้น สามารถปรับแก้ได้ตามสภาพอากาศและสายพันธุ์จริง
+      FarmerPlan • วันเก็บผลผลิตนับจากวันปลูก (ย้ายลงแปลง) ข้อมูลผลผลิตและระยะปลูกเป็นค่าเฉลี่ยเบื้องต้น
     </p>
   </div>
 
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <script>
-    // fieldDays = จำนวนวันนับจาก "วันปลูก (ย้ายลงแปลง)" จนถึงวันเก็บผลผลิต
     const CROPS = [
       { id: "cabbage", name: { th: "กะหล่ำปลี", en: "Cabbage" }, type: "single", nurseryDays: 21, fieldDays: 65, window: 14, yieldKg: 1.20, spacingCm: 45 },
       { id: "green_oak", name: { th: "ผักสลัดกรีนโอ๊ค", en: "Green Oak Lettuce" }, type: "single", nurseryDays: 14, fieldDays: 30, window: 7, yieldKg: 0.15, spacingCm: 25 },
@@ -874,10 +873,10 @@
         delBtn: "ลบ",
         totalSummaryHtml: (count, plants, sqmStr, raiStr, acreStr) =>
           `รวมทั้งหมด ${count} ชนิด • ต้นสูงสุดรวม ${plants} ต้น<br>พื้นที่รวมประมาณ: <strong>${sqmStr} ตารางเมตร</strong> | <strong>${raiStr} ไร่</strong> | <strong>${acreStr} เอเคอร์</strong>`,
-        icsEventTitle: (cropName, batchNo, plants) => `FarmerPlan: เริ่มเพาะ ${cropName} รุ่นที่ ${batchNo} (${plants} ต้น)`,
+        icsEventTitle: (cropName, batchNo, plants) => `เริ่มเพาะ ${cropName} รุ่นที่ ${batchNo} (${plants} ต้น)`,
         icsEventDesc: (cropName, sowDateStr, plantDateStr, harvestDateStr, targetKg) =>
-          `แผนการเพาะปลูก FarmerPlan สำหรับ ${cropName}\\n- วันเริ่มเพาะ: ${sowDateStr}\\n- วันปลูก (ย้ายลงแปลง): ${plantDateStr}\\n- วันเก็บผลผลิต: ${harvestDateStr}\\n- เป้าหมายผลผลิต: ~${targetKg} กก./รอบ`,
-        icsCalendarName: "FarmerPlan — ปฏิทินการเพาะปลูก",
+          `แผนการปลูก ${cropName} | วันเริ่มเพาะ: ${sowDateStr} | วันปลูก: ${plantDateStr} | วันเก็บผลผลิต: ${harvestDateStr} | เป้าหมาย ~${targetKg} กก./รอบ`,
+        icsCalendarName: "ปฏิทินการเพาะปลูก FarmerPlan",
         icsFilePrefix: "ปฏิทินปลูก",
         toastAdded: "เพิ่มลงรายการปลูกของฉันแล้ว",
         toastCopiedLink: "คัดลอกลิงก์แผนการปลูกเรียบร้อยแล้ว",
@@ -950,10 +949,10 @@
         delBtn: "Remove",
         totalSummaryHtml: (count, plants, sqmStr, raiStr, acreStr) =>
           `Total: ${count} crop(s) • Max ${plants} plants<br>Combined Area: <strong>${sqmStr} sq. m</strong> | <strong>${raiStr} Rai</strong> | <strong>${acreStr} Acre</strong>`,
-        icsEventTitle: (cropName, batchNo, plants) => `FarmerPlan: Sow ${cropName} Batch #${batchNo} (${plants} plants)`,
+        icsEventTitle: (cropName, batchNo, plants) => `Sow ${cropName} Batch #${batchNo} (${plants} plants)`,
         icsEventDesc: (cropName, sowDateStr, plantDateStr, harvestDateStr, targetKg) =>
-          `FarmerPlan schedule for ${cropName}\\n- Start Sowing: ${sowDateStr}\\n- Planting Date: ${plantDateStr}\\n- Harvest Date: ${harvestDateStr}\\n- Target Yield: ~${targetKg} kg/cycle`,
-        icsCalendarName: "FarmerPlan — Planting Schedule",
+          `${cropName} | Start Sowing: ${sowDateStr} | Planting: ${plantDateStr} | Harvest: ${harvestDateStr} | Target ~${targetKg} kg/cycle`,
+        icsCalendarName: "FarmerPlan Planting Schedule",
         icsFilePrefix: "farmerplan",
         toastAdded: "Added to My Planting List",
         toastCopiedLink: "Plan link copied to clipboard",
@@ -1149,7 +1148,6 @@
       if (crop.type === "single") {
         plantsPerBatch = Math.max(1, Math.ceil((yieldPerHarvest / crop.yieldKg) * bufferMult));
         sowingInterval = harvestInterval;
-        // จำนวนรุ่นที่อยู่ในแปลงพร้อมกันคำนวณจากระยะเวลาอยู่ในแปลง (fieldDays)
         const concurrentBatches = Math.max(1, Math.ceil(fieldDays / harvestInterval));
         maxPlants = plantsPerBatch * concurrentBatches;
       } else {
@@ -1208,7 +1206,6 @@
         const sowOffset = i * sowingInterval;
         const sowDate = addDays(startDate, sowOffset);
         const plantDate = addDays(startDate, sowOffset + nurseryDays);
-        // นับวันเก็บผลผลิตจาก "วันปลูก" (sowOffset + nurseryDays + fieldDays)
         const harvestDate = addDays(startDate, sowOffset + nurseryDays + fieldDays);
 
         rows.push({
@@ -1294,15 +1291,18 @@
     }
 
     function escapeICSText(str) {
-      return String(str)
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
         .replace(/,/g, "\\,")
-        .replace(/;/g, "\\;");
+        .replace(/;/g, "\\;")
+        .replace(/\r?\n/g, " ");
     }
 
     function downloadICS() {
       if (!latestPlan || !latestPlan.scheduleRows) return;
       const t = I18N[currentLang];
-      const dtStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const now = new Date();
+      const dtStamp = formatDateICS(now) + "T000000Z";
 
       const events = latestPlan.scheduleRows.map((row, idx) => {
         const startStr = formatDateICS(row.sowDate);
@@ -1315,7 +1315,7 @@
 
         return [
           "BEGIN:VEVENT",
-          `UID:farmerplan-${Date.now()}-${idx}@farmerplan.app`,
+          `UID:farmerplan-${idx + 1}-${startStr}@farmerplan`,
           `DTSTAMP:${dtStamp}`,
           `DTSTART;VALUE=DATE:${startStr}`,
           `DTEND;VALUE=DATE:${endStr}`,
@@ -1328,20 +1328,21 @@
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//FarmerPlan//Succession Planting Planner//TH",
+        "PRODID:-//FarmerPlan//Succession Planner//TH",
         "CALSCALE:GREGORIAN",
         `X-WR-CALNAME:${escapeICSText(t.icsCalendarName)}`,
         ...events,
         "END:VCALENDAR"
       ].join("\r\n");
 
-      // ใส่ UTF-8 BOM เพื่อให้อ่านภาษาไทยในแอปปฏิทินบนมือถือและคอมพิวเตอร์ได้สมบูรณ์ไม่เพี้ยน
-      const blob = new Blob(["\uFEFF" + icsContent], { type: "text/calendar;charset=utf-8" });
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      const safeName = latestPlan.cropName.replace(/[\\/:*?"<>|\s]+/g, "_");
-      a.download = `${t.icsFilePrefix}-${safeName}-${formatDateICS(new Date())}.ics`;
+      const safeSlug = currentLang === "th"
+        ? `${t.icsFilePrefix}-${latestPlan.cropName.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9_-]+/g, "_")}`
+        : `${t.icsFilePrefix}-${latestPlan.cropId}`;
+      a.download = `${safeSlug}-${formatDateICS(now)}.ics`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1591,4 +1592,4 @@
     restoreInitialState();
   </script>
 </body>
-  </html>
+              </html>
