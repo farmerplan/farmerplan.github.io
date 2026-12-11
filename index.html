@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FarmerPlan — การวางแผนการเพาะปลูกแบบหมุนเวียน</title>
-  <meta name="description" content="คำนวณจำนวนต้น รอบการปลูกหมุนเวียน พื้นที่แปลง (ตร.ม. งาน ไร่ / Acre) และตารางวันเริ่มเพาะ วันปลูก วันเก็บผลผลิต ตามปริมาณการใช้จริงต่อปี" />
+  <meta name="description" content="คำนวณจำนวนต้น รอบการปลูกหมุนเวียน พื้นที่แปลง (ตารางเมตร ไร่ เอเคอร์) และตารางวันเริ่มเพาะ วันปลูก วันเก็บผลผลิต ตามปริมาณการใช้จริงต่อปี" />
   <meta property="og:title" content="FarmerPlan — การวางแผนการเพาะปลูก" />
-  <meta property="og:description" content="วางแผนปลูกผักและสมุนไพรให้พอดีกับปริมาณที่ใช้จริงต่อปี พร้อมตารางวันเพาะ วันปลูก วันเก็บเกี่ยว และไฟล์ปฏิทิน .ics" />
+  <meta property="og:description" content="วางแผนปลูกผักและสมุนไพรให้พอดีกับปริมาณที่ใช้จริงต่อปี พร้อมตารางวันเพาะ วันปลูก วันเก็บเกี่ยว และไฟล์ปฏิทิน .ics ภาษาไทย/อังกฤษ" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23166534'/%3E%3Cpath d='M32 48V24M32 34c-8 0-14-5-14-13 8 0 14 5 14 13zm0-4c0-9 6-15 15-15 0 9-6 15-15 15z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
@@ -42,7 +42,7 @@
     }
 
     .app-container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
     }
 
@@ -359,7 +359,7 @@
       margin-bottom: 14px;
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 640px) {
       .stats-grid {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -371,6 +371,9 @@
       border-radius: 14px;
       padding: 14px 12px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .stat-label {
@@ -392,15 +395,25 @@
       margin-top: 2px;
     }
 
-    .unit-picker-inline {
+    .area-multi-list {
       margin-top: 6px;
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
-      width: auto;
+      padding-top: 6px;
+      border-top: 1px dashed #d3e0d4;
+      font-size: 0.76rem;
+      color: #2c4232;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    .area-multi-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .area-multi-row strong {
+      color: var(--primary);
+      font-weight: 700;
     }
 
     .advice-box {
@@ -438,7 +451,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 660px;
+      min-width: 680px;
       font-size: 0.88rem;
     }
 
@@ -480,12 +493,25 @@
     .saved-item-sub {
       font-size: 0.8rem;
       color: var(--muted);
+      margin-top: 2px;
     }
 
     .saved-actions {
       display: flex;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    .total-summary-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+      margin-top: 8px;
+      line-height: 1.55;
     }
 
     .toast {
@@ -594,7 +620,7 @@
       </div>
 
       <h1 data-i18n="appTitle">FarmerPlan — การวางแผนการเพาะปลูก</h1>
-      <p data-i18n="appSubtitle">คำนวณจำนวนต้น รอบการปลูกหมุนเวียน พื้นที่แปลง และตารางเริ่มเพาะ วันปลูก วันเก็บผลผลิต ตามปริมาณที่ใช้จริงต่อปี</p>
+      <p data-i18n="appSubtitle">คำนวณจำนวนต้น รอบการปลูกหมุนเวียน พื้นที่แปลง (ตารางเมตร ไร่ เอเคอร์) และตารางวันเริ่มเพาะ วันปลูก วันเก็บผลผลิต ตามปริมาณที่ใช้จริงต่อปี</p>
     </header>
 
     <section class="card">
@@ -644,7 +670,7 @@
             <input type="number" id="customNursery" min="0" step="1" value="14" />
           </div>
           <div>
-            <label for="customMaturity" data-i18n="customMaturityLabel">วันเก็บผลผลิตนับจากเริ่มเพาะ (วัน)</label>
+            <label for="customMaturity" data-i18n="customMaturityLabel">วันเติบโตหลังปลูกถึงเก็บผลผลิต (วัน)</label>
             <input type="number" id="customMaturity" min="1" step="1" value="45" />
           </div>
           <div>
@@ -710,10 +736,9 @@
         </div>
         <div class="stat-box">
           <div class="stat-label" data-i18n="statArea">พื้นที่แปลงที่ต้องใช้</div>
-          <div class="stat-value" id="statArea">-</div>
-          <div class="stat-unit">
-            <select id="areaUnitSelect" class="unit-picker-inline" aria-label="Area unit"></select>
-          </div>
+          <div class="stat-value" id="statAreaSqm">-</div>
+          <div class="stat-unit" data-i18n="unitSqm">ตารางเมตร</div>
+          <div class="area-multi-list" id="statAreaMulti"></div>
         </div>
       </div>
 
@@ -749,7 +774,7 @@
         <button type="button" class="btn-danger-soft" id="clearSavedBtn" data-i18n="clearAllBtn">ล้างทั้งหมด</button>
       </h2>
       <div id="savedListContainer"></div>
-      <div id="totalGardenSummary" style="font-weight: 700; color: var(--primary); font-size: 0.95rem; margin-top: 8px;"></div>
+      <div id="totalGardenSummary"></div>
     </section>
 
     <p class="footer-note" data-i18n="footerNote">
@@ -760,38 +785,30 @@
   <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <script>
+    // fieldDays = จำนวนวันนับจาก "วันปลูก (ย้ายลงแปลง)" จนถึงวันเก็บผลผลิต
     const CROPS = [
-      { id: "green_oak", name: { th: "ผักสลัดกรีนโอ๊ค", en: "Green Oak Lettuce" }, type: "single", nurseryDays: 14, maturity: 45, window: 7, yieldKg: 0.15, spacingCm: 25 },
-      { id: "red_oak", name: { th: "ผักสลัดเรดโอ๊ค", en: "Red Oak Lettuce" }, type: "single", nurseryDays: 14, maturity: 45, window: 7, yieldKg: 0.14, spacingCm: 25 },
-      { id: "cabbage", name: { th: "กะหล่ำปลี", en: "Cabbage" }, type: "single", nurseryDays: 21, maturity: 65, window: 14, yieldKg: 1.20, spacingCm: 45 },
-      { id: "napa_cabbage", name: { th: "กะหล่ำขาวปลี (ลุ่ย)", en: "Napa Cabbage" }, type: "single", nurseryDays: 18, maturity: 55, window: 10, yieldKg: 1.00, spacingCm: 40 },
-      { id: "chinese_kale", name: { th: "คะน้า", en: "Chinese Kale" }, type: "single", nurseryDays: 14, maturity: 45, window: 10, yieldKg: 0.18, spacingCm: 25 },
-      { id: "pak_choi", name: { th: "กวางตุ้งฮ่องเต้", en: "Pak Choi" }, type: "single", nurseryDays: 10, maturity: 35, window: 7, yieldKg: 0.12, spacingCm: 20 },
-      { id: "radish", name: { th: "หัวไชเท้า / แรดิช", en: "Radish" }, type: "single", nurseryDays: 0, maturity: 35, window: 10, yieldKg: 0.20, spacingCm: 15 },
-      { id: "chili", name: { th: "พริกขี้หนู", en: "Bird's Eye Chili" }, type: "continuous", nurseryDays: 25, maturity: 75, window: 120, yieldKg: 0.80, spacingCm: 50 },
-      { id: "tomato", name: { th: "มะเขือเทศพวง / เชอร์รี", en: "Cherry Tomato" }, type: "continuous", nurseryDays: 21, maturity: 65, window: 90, yieldKg: 1.50, spacingCm: 50 },
-      { id: "holy_basil", name: { th: "กะเพรา", en: "Holy Basil" }, type: "continuous", nurseryDays: 14, maturity: 40, window: 120, yieldKg: 0.60, spacingCm: 30 },
-      { id: "sweet_basil", name: { th: "โหระพา", en: "Thai Sweet Basil" }, type: "continuous", nurseryDays: 14, maturity: 40, window: 120, yieldKg: 0.65, spacingCm: 30 },
-      { id: "mint", name: { th: "สะระแหน่", en: "Garden Mint" }, type: "continuous", nurseryDays: 7, maturity: 35, window: 150, yieldKg: 0.50, spacingCm: 25 },
-      { id: "custom", name: { th: "กำหนดค่าพืชเอง (Custom Crop)", en: "Custom Crop" }, type: "single", nurseryDays: 14, maturity: 45, window: 30, yieldKg: 0.25, spacingCm: 25 }
+      { id: "cabbage", name: { th: "กะหล่ำปลี", en: "Cabbage" }, type: "single", nurseryDays: 21, fieldDays: 65, window: 14, yieldKg: 1.20, spacingCm: 45 },
+      { id: "green_oak", name: { th: "ผักสลัดกรีนโอ๊ค", en: "Green Oak Lettuce" }, type: "single", nurseryDays: 14, fieldDays: 30, window: 7, yieldKg: 0.15, spacingCm: 25 },
+      { id: "red_oak", name: { th: "ผักสลัดเรดโอ๊ค", en: "Red Oak Lettuce" }, type: "single", nurseryDays: 14, fieldDays: 30, window: 7, yieldKg: 0.14, spacingCm: 25 },
+      { id: "napa_cabbage", name: { th: "กะหล่ำขาวปลี (ลุ่ย)", en: "Napa Cabbage" }, type: "single", nurseryDays: 18, fieldDays: 45, window: 10, yieldKg: 1.00, spacingCm: 40 },
+      { id: "chinese_kale", name: { th: "คะน้า", en: "Chinese Kale" }, type: "single", nurseryDays: 14, fieldDays: 35, window: 10, yieldKg: 0.18, spacingCm: 25 },
+      { id: "pak_choi", name: { th: "กวางตุ้งฮ่องเต้", en: "Pak Choi" }, type: "single", nurseryDays: 10, fieldDays: 25, window: 7, yieldKg: 0.12, spacingCm: 20 },
+      { id: "radish", name: { th: "หัวไชเท้า / แรดิช", en: "Radish" }, type: "single", nurseryDays: 0, fieldDays: 35, window: 10, yieldKg: 0.20, spacingCm: 15 },
+      { id: "chili", name: { th: "พริกขี้หนู", en: "Bird's Eye Chili" }, type: "continuous", nurseryDays: 25, fieldDays: 60, window: 120, yieldKg: 0.80, spacingCm: 50 },
+      { id: "tomato", name: { th: "มะเขือเทศพวง / เชอร์รี", en: "Cherry Tomato" }, type: "continuous", nurseryDays: 21, fieldDays: 50, window: 90, yieldKg: 1.50, spacingCm: 50 },
+      { id: "holy_basil", name: { th: "กะเพรา", en: "Holy Basil" }, type: "continuous", nurseryDays: 14, fieldDays: 30, window: 120, yieldKg: 0.60, spacingCm: 30 },
+      { id: "sweet_basil", name: { th: "โหระพา", en: "Thai Sweet Basil" }, type: "continuous", nurseryDays: 14, fieldDays: 30, window: 120, yieldKg: 0.65, spacingCm: 30 },
+      { id: "mint", name: { th: "สะระแหน่", en: "Garden Mint" }, type: "continuous", nurseryDays: 7, fieldDays: 28, window: 150, yieldKg: 0.50, spacingCm: 25 },
+      { id: "custom", name: { th: "กำหนดค่าพืชเอง (Custom Crop)", en: "Custom Crop" }, type: "single", nurseryDays: 14, fieldDays: 45, window: 30, yieldKg: 0.25, spacingCm: 25 }
     ];
-
-    const AREA_UNITS = {
-      th: [
-        { value: "sqm", label: "ตารางเมตร", short: "ตร.ม.", sqmPerUnit: 1 },
-        { value: "ngan", label: "งาน", short: "งาน", sqmPerUnit: 100 },
-        { value: "rai", label: "ไร่", short: "ไร่", sqmPerUnit: 1600 }
-      ],
-      en: [
-        { value: "sqm", label: "sq. m", short: "m²", sqmPerUnit: 1 },
-        { value: "acre", label: "Acre", short: "Acre", sqmPerUnit: 4046.8564224 }
-      ]
-    };
 
     const MONTHS_SHORT = {
       th: ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."],
       en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     };
+
+    const SQM_PER_RAI = 1600;
+    const SQM_PER_ACRE = 4046.8564224;
 
     const I18N = {
       th: {
@@ -800,7 +817,7 @@
         shareTopBtn: "🔗 แชร์ลิงก์",
         resetBtn: "↺ รีเซ็ตค่า",
         appTitle: "FarmerPlan — การวางแผนการเพาะปลูก",
-        appSubtitle: "คำนวณจำนวนต้น รอบการปลูกหมุนเวียน พื้นที่แปลง และตารางเริ่มเพาะ วันปลูก วันเก็บผลผลิต ตามปริมาณที่ใช้จริงต่อปี",
+        appSubtitle: "คำนวณจำนวนต้น รอบการปลูกหมุนเวียน พื้นที่แปลง (ตารางเมตร ไร่ เอเคอร์) และตารางวันเริ่มเพาะ วันปลูก วันเก็บผลผลิต ตามปริมาณที่ใช้จริงต่อปี",
         step1Title: "1. กำหนดความต้องการปลูก (Demand Input)",
         cropLabel: "เลือกชนิดพืช",
         demandLabel: "ปริมาณที่ต้องใช้จริงต่อปี (กก./ปี)",
@@ -810,7 +827,7 @@
         typeContinuousOption: "เก็บเกี่ยวต่อเนื่อง (Continuous)",
         customYieldLabel: "ผลผลิตเฉลี่ยต่อต้น (กก.)",
         customNurseryLabel: "ระยะเพาะกล้าก่อนย้ายปลูก (วัน)",
-        customMaturityLabel: "วันเก็บผลผลิตนับจากเริ่มเพาะ (วัน)",
+        customMaturityLabel: "วันเติบโตหลังปลูกถึงเก็บผลผลิต (วัน)",
         customWindowLabel: "ช่วงให้ผลผลิต/เก็บเกี่ยว (วัน)",
         customSpacingLabel: "ระยะห่างระหว่างต้น (ซม.)",
         intervalLabel: "ความถี่ในการเก็บเกี่ยว (วัน/รอบ)",
@@ -829,6 +846,7 @@
         statMaxPlants: "ต้นสูงสุดในแปลง",
         unitPlants: "ต้น",
         statArea: "พื้นที่แปลงที่ต้องใช้",
+        unitSqm: "ตารางเมตร",
         downloadIcsBtn: "📅 ดาวน์โหลดปฏิทิน (.ics)",
         sharePlanBtn: "🔗 แชร์ / คัดลอกลิงก์แผนนี้",
         copySummaryBtn: "📋 คัดลอกสรุปแผน",
@@ -841,24 +859,26 @@
         thTarget: "เป้าต่อรอบ",
         step3Title: "3. รายการปลูกของฉัน (รวมพื้นที่ทั้งหมด)",
         clearAllBtn: "ล้างทั้งหมด",
-        footerNote: "FarmerPlan • ข้อมูลผลผลิตและระยะปลูกเป็นค่าเฉลี่ยเบื้องต้น สามารถปรับแก้ได้ตามสภาพอากาศและสายพันธุ์จริง",
+        footerNote: "FarmerPlan • วันเก็บผลผลิตนับจากวันปลูก (ย้ายลงแปลง) ข้อมูลผลผลิตและระยะปลูกเป็นค่าเฉลี่ยเบื้องต้น",
         badgeSingle: "เก็บเกี่ยวครั้งเดียว",
         badgeContinuous: "เก็บเกี่ยวต่อเนื่อง",
-        cropMeta: (n, m, y, s) => `เพาะกล้า ~${n} วัน • เก็บผลผลิต ~${m} วัน • ~${y} กก./ต้น • ระยะห่าง ~${s} ซม.`,
+        cropMeta: (n, f, y, s) => `เพาะกล้า ~${n} วัน • หลังปลูก ${f} วันเก็บผลผลิต • ~${y} กก./ต้น • ระยะห่าง ~${s} ซม.`,
         everyXDays: (d) => `ทุก ${d} วัน`,
-        adviceSingle: (name, plants, days, nurseryDays, harvestDays) =>
-          `<strong>กลยุทธ์พืชเก็บเกี่ยวครั้งเดียว (${name}):</strong> เริ่มเพาะครั้งละ <strong>${plants} ต้น</strong> ทุกๆ <strong>${days} วัน</strong> ย้ายปลูกหลังเพาะ ~<strong>${nurseryDays} วัน</strong> และเริ่มเก็บผลผลิตรุ่นแรกได้ในอีกประมาณ <strong>${harvestDays} วัน</strong> นับจากเริ่มเพาะ`,
-        adviceContinuous: (name, plants, days, nurseryDays, harvestDays) =>
-          `<strong>กลยุทธ์พืชเก็บเกี่ยวต่อเนื่อง (${name}):</strong> แบ่งปลูกเป็น 2 รุ่นย่อย รุ่นละ <strong>${plants} ต้น</strong> ห่างกันทุก <strong>${days} วัน</strong> ย้ายปลูกหลังเพาะ ~<strong>${nurseryDays} วัน</strong> และเริ่มเก็บผลผลิตรุ่นแรกได้ใน ~<strong>${harvestDays} วัน</strong>`,
+        adviceSingle: (name, plants, days, nurseryDays, fieldDays) =>
+          `<strong>กลยุทธ์พืชเก็บเกี่ยวครั้งเดียว (${name}):</strong> เริ่มเพาะครั้งละ <strong>${plants} ต้น</strong> ทุกๆ <strong>${days} วัน</strong> ย้ายลงแปลงปลูกหลังเพาะ <strong>${nurseryDays} วัน</strong> และนับจากวันปลูกไปอีก <strong>${fieldDays} วัน</strong> จะเก็บผลผลิตรุ่นแรกได้`,
+        adviceContinuous: (name, plants, days, nurseryDays, fieldDays) =>
+          `<strong>กลยุทธ์พืชเก็บเกี่ยวต่อเนื่อง (${name}):</strong> แบ่งปลูกเป็น 2 รุ่นย่อย รุ่นละ <strong>${plants} ต้น</strong> ห่างกันทุก <strong>${days} วัน</strong> ย้ายลงแปลงปลูกหลังเพาะ <strong>${nurseryDays} วัน</strong> และนับจากวันปลูกไปอีก <strong>${fieldDays} วัน</strong> จะเริ่มเก็บผลผลิตได้`,
         batchLabel: (i) => `รุ่นที่ ${i}`,
         emptySaved: "ยังไม่มีรายการในแผนรวม กดปุ่ม \"+ เพิ่มลง รายการปลูกของฉัน\" เพื่อรวมพื้นที่และจำนวนต้นของพืชหลายชนิดเข้าด้วยกัน",
-        savedSub: (demand, interval, plants, areaText) => `ใช้ ${demand} กก./ปี • เก็บทุก ${interval} วัน • สูงสุด ${plants} ต้น • พื้นที่ ${areaText}`,
+        savedSub: (demand, interval, plants, areaFull) => `ใช้ ${demand} กก./ปี • เก็บทุก ${interval} วัน • สูงสุด ${plants} ต้น • พื้นที่ ${areaFull}`,
         delBtn: "ลบ",
-        totalSummary: (count, plants, areaText) => `รวมทั้งหมด ${count} ชนิด • ต้นสูงสุดรวม ${plants} ต้น • พื้นที่รวมประมาณ ${areaText}`,
+        totalSummaryHtml: (count, plants, sqmStr, raiStr, acreStr) =>
+          `รวมทั้งหมด ${count} ชนิด • ต้นสูงสุดรวม ${plants} ต้น<br>พื้นที่รวมประมาณ: <strong>${sqmStr} ตารางเมตร</strong> | <strong>${raiStr} ไร่</strong> | <strong>${acreStr} เอเคอร์</strong>`,
         icsEventTitle: (cropName, batchNo, plants) => `FarmerPlan: เริ่มเพาะ ${cropName} รุ่นที่ ${batchNo} (${plants} ต้น)`,
-        icsEventDesc: (cropName, plantDateStr, harvestDateStr, targetKg) =>
-          `แผนจาก FarmerPlan สำหรับ ${cropName} | วันปลูก: ${plantDateStr} | วันเก็บผลผลิต: ${harvestDateStr} | เป้าหมาย ~${targetKg} กก./รอบ`,
-        icsCalendarName: "FarmerPlan — ตารางการเพาะปลูก",
+        icsEventDesc: (cropName, sowDateStr, plantDateStr, harvestDateStr, targetKg) =>
+          `แผนการเพาะปลูก FarmerPlan สำหรับ ${cropName}\\n- วันเริ่มเพาะ: ${sowDateStr}\\n- วันปลูก (ย้ายลงแปลง): ${plantDateStr}\\n- วันเก็บผลผลิต: ${harvestDateStr}\\n- เป้าหมายผลผลิต: ~${targetKg} กก./รอบ`,
+        icsCalendarName: "FarmerPlan — ปฏิทินการเพาะปลูก",
+        icsFilePrefix: "ปฏิทินปลูก",
         toastAdded: "เพิ่มลงรายการปลูกของฉันแล้ว",
         toastCopiedLink: "คัดลอกลิงก์แผนการปลูกเรียบร้อยแล้ว",
         toastShared: "แชร์ลิงก์เรียบร้อยแล้ว",
@@ -873,7 +893,7 @@
         shareTopBtn: "🔗 Share Link",
         resetBtn: "↺ Reset",
         appTitle: "FarmerPlan — Succession Planting Planner",
-        appSubtitle: "Calculate plant counts, succession intervals, garden area, and sowing, planting, and harvest dates from annual demand.",
+        appSubtitle: "Calculate plant counts, succession intervals, garden area (sq. m, Rai, Acre), and sowing, planting, and harvest dates from annual demand.",
         step1Title: "1. Set Annual Consumption Target (Demand Input)",
         cropLabel: "Select Crop",
         demandLabel: "Annual Consumption Needed (kg/year)",
@@ -883,7 +903,7 @@
         typeContinuousOption: "Continuous-Harvest",
         customYieldLabel: "Avg. Yield per Plant (kg)",
         customNurseryLabel: "Nursery / Seedling Stage (days)",
-        customMaturityLabel: "Days to Harvest from Sowing",
+        customMaturityLabel: "Days from Planting to Harvest",
         customWindowLabel: "Harvest / Productive Window (days)",
         customSpacingLabel: "Plant Spacing (cm)",
         intervalLabel: "Harvest Frequency (days/cycle)",
@@ -902,6 +922,7 @@
         statMaxPlants: "Max Active Plants",
         unitPlants: "plants",
         statArea: "Required Garden Area",
+        unitSqm: "sq. meters",
         downloadIcsBtn: "📅 Download Calendar (.ics)",
         sharePlanBtn: "🔗 Share / Copy Plan Link",
         copySummaryBtn: "📋 Copy Plan Summary",
@@ -914,24 +935,26 @@
         thTarget: "Target / Cycle",
         step3Title: "3. My Planting List (Combined Area)",
         clearAllBtn: "Clear All",
-        footerNote: "FarmerPlan • Yield and maturity values are baseline averages; adjust based on local climate and varieties.",
+        footerNote: "FarmerPlan • Harvest date is counted from the planting (transplanting) date. Baseline averages shown.",
         badgeSingle: "Single-Harvest",
         badgeContinuous: "Continuous-Harvest",
-        cropMeta: (n, m, y, s) => `Nursery ~${n}d • Harvest ~${m}d • ~${y} kg/plant • Spacing ~${s} cm`,
+        cropMeta: (n, f, y, s) => `Nursery ~${n}d • ${f}d after planting to harvest • ~${y} kg/plant • Spacing ~${s} cm`,
         everyXDays: (d) => `Every ${d} days`,
-        adviceSingle: (name, plants, days, nurseryDays, harvestDays) =>
-          `<strong>Single-Harvest Strategy (${name}):</strong> Sow <strong>${plants} plants</strong> every <strong>${days} days</strong>, transplant after ~<strong>${nurseryDays} days</strong>, and expect first harvest in ~<strong>${harvestDays} days</strong> from sowing.`,
-        adviceContinuous: (name, plants, days, nurseryDays, harvestDays) =>
-          `<strong>Continuous-Harvest Strategy (${name}):</strong> Split into 2 sub-batches of <strong>${plants} plants</strong> spaced <strong>${days} days</strong> apart, transplant after ~<strong>${nurseryDays} days</strong>, and expect first harvest in ~<strong>${harvestDays} days</strong>.`,
+        adviceSingle: (name, plants, days, nurseryDays, fieldDays) =>
+          `<strong>Single-Harvest Strategy (${name}):</strong> Sow <strong>${plants} plants</strong> every <strong>${days} days</strong>, transplant after <strong>${nurseryDays} days</strong>, and harvest <strong>${fieldDays} days</strong> after planting.`,
+        adviceContinuous: (name, plants, days, nurseryDays, fieldDays) =>
+          `<strong>Continuous-Harvest Strategy (${name}):</strong> Split into 2 sub-batches of <strong>${plants} plants</strong> spaced <strong>${days} days</strong> apart, transplant after <strong>${nurseryDays} days</strong>, and start harvesting <strong>${fieldDays} days</strong> after planting.`,
         batchLabel: (i) => `Batch ${i}`,
         emptySaved: "No crops in your combined list yet. Click \"+ Add to My Planting List\" to sum plants and area across multiple crops.",
-        savedSub: (demand, interval, plants, areaText) => `${demand} kg/yr • Every ${interval}d • Max ${plants} plants • ${areaText}`,
+        savedSub: (demand, interval, plants, areaFull) => `${demand} kg/yr • Every ${interval}d • Max ${plants} plants • ${areaFull}`,
         delBtn: "Remove",
-        totalSummary: (count, plants, areaText) => `Total: ${count} crop(s) • Max ${plants} plants • ~${areaText}`,
+        totalSummaryHtml: (count, plants, sqmStr, raiStr, acreStr) =>
+          `Total: ${count} crop(s) • Max ${plants} plants<br>Combined Area: <strong>${sqmStr} sq. m</strong> | <strong>${raiStr} Rai</strong> | <strong>${acreStr} Acre</strong>`,
         icsEventTitle: (cropName, batchNo, plants) => `FarmerPlan: Sow ${cropName} Batch #${batchNo} (${plants} plants)`,
-        icsEventDesc: (cropName, plantDateStr, harvestDateStr, targetKg) =>
-          `FarmerPlan schedule for ${cropName} | Plant: ${plantDateStr} | Harvest: ${harvestDateStr} | Target ~${targetKg} kg/cycle`,
+        icsEventDesc: (cropName, sowDateStr, plantDateStr, harvestDateStr, targetKg) =>
+          `FarmerPlan schedule for ${cropName}\\n- Start Sowing: ${sowDateStr}\\n- Planting Date: ${plantDateStr}\\n- Harvest Date: ${harvestDateStr}\\n- Target Yield: ~${targetKg} kg/cycle`,
         icsCalendarName: "FarmerPlan — Planting Schedule",
+        icsFilePrefix: "farmerplan",
         toastAdded: "Added to My Planting List",
         toastCopiedLink: "Plan link copied to clipboard",
         toastShared: "Plan link shared",
@@ -945,12 +968,10 @@
     const STORAGE_KEYS = {
       lang: "farmerplan_lang_v1",
       state: "farmerplan_state_v1",
-      saved: "farmerplan_saved_v1",
-      areaUnit: "farmerplan_area_unit_v1"
+      saved: "farmerplan_saved_v1"
     };
 
     let currentLang = "th";
-    let currentAreaUnit = "sqm";
     let savedPlans = [];
     let latestPlan = null;
     let toastTimer = null;
@@ -961,7 +982,6 @@
     const harvestIntervalSelect = document.getElementById("harvestInterval");
     const bufferRateInput = document.getElementById("bufferRate");
     const startDateInput = document.getElementById("startDate");
-    const areaUnitSelect = document.getElementById("areaUnitSelect");
 
     function showToast(msg) {
       const box = document.getElementById("toastBox");
@@ -984,7 +1004,6 @@
       return dt;
     }
 
-    // แสดงวันที่ด้วยเดือนภาษาไทย เช่น "11 ธ.ค. 2569" หรือภาษาอังกฤษ เช่น "Dec 11, 2026"
     function formatDateDisplay(dateObj) {
       const months = MONTHS_SHORT[currentLang] || MONTHS_SHORT.th;
       const monthLabel = months[dateObj.getMonth()];
@@ -1003,43 +1022,20 @@
       return `${y}${m}${d}`;
     }
 
-    function getAreaUnitConfig(unitValue, lang = currentLang) {
-      const list = AREA_UNITS[lang] || AREA_UNITS.th;
-      return list.find((u) => u.value === unitValue) || list[0];
-    }
+    function formatAllAreaUnits(totalSqm) {
+      const sqm = Number(totalSqm || 0);
+      const rai = sqm / SQM_PER_RAI;
+      const acre = sqm / SQM_PER_ACRE;
 
-    function syncAreaUnitOptions() {
-      const units = AREA_UNITS[currentLang] || AREA_UNITS.th;
-      const validValues = units.map((u) => u.value);
-      if (!validValues.includes(currentAreaUnit)) {
-        currentAreaUnit = "sqm";
-      }
-      areaUnitSelect.innerHTML = "";
-      units.forEach((u) => {
-        const opt = document.createElement("option");
-        opt.value = u.value;
-        opt.textContent = u.label;
-        areaUnitSelect.appendChild(opt);
-      });
-      areaUnitSelect.value = currentAreaUnit;
-    }
+      const sqmStr = sqm.toFixed(2);
+      const raiStr = rai.toFixed(4).replace(/\.?0+$/, "") || "0";
+      const acreStr = acre.toFixed(4).replace(/\.?0+$/, "") || "0";
 
-    function formatAreaValue(totalSqm, unitValue = currentAreaUnit, lang = currentLang) {
-      const cfg = getAreaUnitConfig(unitValue, lang);
-      const converted = Number(totalSqm || 0) / cfg.sqmPerUnit;
-      let formatted;
-      if (cfg.value === "sqm") {
-        formatted = converted.toFixed(2);
-      } else if (cfg.value === "ngan") {
-        formatted = converted.toFixed(2);
-      } else {
-        formatted = converted.toFixed(4).replace(/\.?0+$/, "") || "0";
-      }
-      return {
-        numberStr: formatted,
-        shortUnit: cfg.short,
-        fullText: `${formatted} ${cfg.short}`
-      };
+      const inlineSummary = currentLang === "th"
+        ? `${sqmStr} ตร.ม. (${raiStr} ไร่ / ${acreStr} เอเคอร์)`
+        : `${sqmStr} sq. m (${raiStr} Rai / ${acreStr} Acre)`;
+
+      return { sqmStr, raiStr, acreStr, inlineSummary };
     }
 
     function populateCropOptions(selectedId) {
@@ -1050,7 +1046,7 @@
         opt.textContent = crop.name[currentLang] || crop.name.th;
         cropSelect.appendChild(opt);
       });
-      cropSelect.value = selectedId || "green_oak";
+      cropSelect.value = selectedId || "cabbage";
     }
 
     function getActiveCropConfig() {
@@ -1062,7 +1058,7 @@
         const cType = document.getElementById("customHarvestType").value;
         const cYield = Math.max(0.01, Number(document.getElementById("customYield").value) || 0.25);
         const cNursery = Math.max(0, Number(document.getElementById("customNursery").value) || 0);
-        const cMaturity = Math.max(1, Number(document.getElementById("customMaturity").value) || 45);
+        const cFieldDays = Math.max(1, Number(document.getElementById("customMaturity").value) || 45);
         const cWindow = Math.max(1, Number(document.getElementById("customWindow").value) || 30);
         const cSpacing = Math.max(5, Number(document.getElementById("customSpacing").value) || 25);
         return {
@@ -1070,7 +1066,7 @@
           displayName: cName,
           type: cType,
           nurseryDays: cNursery,
-          maturity: cMaturity,
+          fieldDays: cFieldDays,
           window: cWindow,
           yieldKg: cYield,
           spacingCm: cSpacing
@@ -1082,7 +1078,7 @@
         displayName: base.name[currentLang] || base.name.th,
         type: base.type,
         nurseryDays: base.nurseryDays,
-        maturity: base.maturity,
+        fieldDays: base.fieldDays,
         window: base.window,
         yieldKg: base.yieldKg,
         spacingCm: base.spacingCm
@@ -1098,7 +1094,7 @@
       document.getElementById("cropTypeBadge").textContent =
         crop.type === "continuous" ? t.badgeContinuous : t.badgeSingle;
       document.getElementById("cropMetaHint").textContent =
-        t.cropMeta(crop.nurseryDays, crop.maturity, crop.yieldKg, crop.spacingCm);
+        t.cropMeta(crop.nurseryDays, crop.fieldDays, crop.yieldKg, crop.spacingCm);
     }
 
     function setDemandPreset(val) {
@@ -1109,7 +1105,6 @@
 
     function persistCurrentState() {
       try {
-        localStorage.setItem(STORAGE_KEYS.areaUnit, currentAreaUnit);
         const payload = {
           cropId: cropSelect.value,
           demand: Number(annualDemandInput.value) || 26,
@@ -1121,7 +1116,7 @@
             type: document.getElementById("customHarvestType").value,
             yieldKg: Number(document.getElementById("customYield").value) || 0.25,
             nurseryDays: Number(document.getElementById("customNursery").value) || 14,
-            maturity: Number(document.getElementById("customMaturity").value) || 45,
+            fieldDays: Number(document.getElementById("customMaturity").value) || 45,
             window: Number(document.getElementById("customWindow").value) || 30,
             spacingCm: Number(document.getElementById("customSpacing").value) || 25
           }
@@ -1141,7 +1136,8 @@
       const bufferPct = Math.min(80, Math.max(0, Number(bufferRateInput.value) || 0));
       const bufferMult = 1 + bufferPct / 100;
       const startDate = startDateInput.value || getTodayISO();
-      const nurseryDays = Math.min(crop.nurseryDays, crop.maturity);
+      const nurseryDays = Math.max(0, crop.nurseryDays);
+      const fieldDays = Math.max(1, crop.fieldDays);
 
       const batchesPerYear = 365 / harvestInterval;
       const yieldPerHarvest = annualDemand / batchesPerYear;
@@ -1153,7 +1149,8 @@
       if (crop.type === "single") {
         plantsPerBatch = Math.max(1, Math.ceil((yieldPerHarvest / crop.yieldKg) * bufferMult));
         sowingInterval = harvestInterval;
-        const concurrentBatches = Math.max(1, Math.ceil(crop.maturity / harvestInterval));
+        // จำนวนรุ่นที่อยู่ในแปลงพร้อมกันคำนวณจากระยะเวลาอยู่ในแปลง (fieldDays)
+        const concurrentBatches = Math.max(1, Math.ceil(fieldDays / harvestInterval));
         maxPlants = plantsPerBatch * concurrentBatches;
       } else {
         const yieldPerInterval = crop.yieldKg * (harvestInterval / crop.window);
@@ -1166,7 +1163,7 @@
 
       const areaPerPlantSqm = Math.pow(crop.spacingCm / 100, 2);
       const totalAreaSqm = Number((maxPlants * areaPerPlantSqm).toFixed(2));
-      const areaFormatted = formatAreaValue(totalAreaSqm);
+      const areas = formatAllAreaUnits(totalAreaSqm);
 
       latestPlan = {
         cropId: crop.id,
@@ -1180,7 +1177,7 @@
         maxPlants,
         totalAreaSqm,
         nurseryDays,
-        maturity: crop.maturity,
+        fieldDays,
         startDate
       };
 
@@ -1189,12 +1186,19 @@
       document.getElementById("statBatchFreq").textContent = t.everyXDays(sowingInterval);
       document.getElementById("statYieldPerHarvest").textContent = latestPlan.yieldPerHarvest.toFixed(2);
       document.getElementById("statMaxPlants").textContent = maxPlants;
-      document.getElementById("statArea").textContent = areaFormatted.numberStr;
+      document.getElementById("statAreaSqm").textContent = areas.sqmStr;
+
+      const raiLabel = currentLang === "th" ? "ไร่" : "Rai";
+      const acreLabel = currentLang === "th" ? "เอเคอร์" : "Acre";
+      document.getElementById("statAreaMulti").innerHTML = `
+        <div class="area-multi-row"><span>${raiLabel}:</span><strong>${areas.raiStr}</strong></div>
+        <div class="area-multi-row"><span>${acreLabel}:</span><strong>${areas.acreStr}</strong></div>
+      `;
 
       document.getElementById("strategyAdvice").innerHTML =
         crop.type === "single"
-          ? t.adviceSingle(crop.displayName, plantsPerBatch, sowingInterval, nurseryDays, crop.maturity)
-          : t.adviceContinuous(crop.displayName, plantsPerBatch, sowingInterval, nurseryDays, crop.maturity);
+          ? t.adviceSingle(crop.displayName, plantsPerBatch, sowingInterval, nurseryDays, fieldDays)
+          : t.adviceContinuous(crop.displayName, plantsPerBatch, sowingInterval, nurseryDays, fieldDays);
 
       const tbody = document.getElementById("scheduleBody");
       tbody.innerHTML = "";
@@ -1204,7 +1208,8 @@
         const sowOffset = i * sowingInterval;
         const sowDate = addDays(startDate, sowOffset);
         const plantDate = addDays(startDate, sowOffset + nurseryDays);
-        const harvestDate = addDays(startDate, sowOffset + crop.maturity);
+        // นับวันเก็บผลผลิตจาก "วันปลูก" (sowOffset + nurseryDays + fieldDays)
+        const harvestDate = addDays(startDate, sowOffset + nurseryDays + fieldDays);
 
         rows.push({
           batchNo: i + 1,
@@ -1233,7 +1238,6 @@
     function buildShareUrl() {
       const url = new URL(window.location.href.split("?")[0]);
       url.searchParams.set("lang", currentLang);
-      url.searchParams.set("unit", currentAreaUnit);
       url.searchParams.set("crop", cropSelect.value);
       url.searchParams.set("demand", String(Number(annualDemandInput.value) || 26));
       url.searchParams.set("interval", String(Number(harvestIntervalSelect.value) || 7));
@@ -1277,16 +1281,22 @@
     async function copyPlanSummary() {
       if (!latestPlan) return;
       const t = I18N[currentLang];
-      const areaText = formatAreaValue(latestPlan.totalAreaSqm).fullText;
+      const areas = formatAllAreaUnits(latestPlan.totalAreaSqm);
       const text = currentLang === "th"
-        ? `FarmerPlan: ${latestPlan.cropName} | ใช้ ${latestPlan.annualDemand} กก./ปี | เริ่มเพาะครั้งละ ${latestPlan.plantsPerBatch} ต้น ทุก ${latestPlan.sowingInterval} วัน | สูงสุด ${latestPlan.maxPlants} ต้น | พื้นที่ ~${areaText}`
-        : `FarmerPlan: ${latestPlan.cropName} | ${latestPlan.annualDemand} kg/yr | ${latestPlan.plantsPerBatch} plants every ${latestPlan.sowingInterval}d | Max ${latestPlan.maxPlants} plants | ~${areaText}`;
+        ? `FarmerPlan: ${latestPlan.cropName} | ใช้ ${latestPlan.annualDemand} กก./ปี | เริ่มเพาะครั้งละ ${latestPlan.plantsPerBatch} ต้น ทุก ${latestPlan.sowingInterval} วัน | สูงสุด ${latestPlan.maxPlants} ต้น | พื้นที่ ${areas.inlineSummary}`
+        : `FarmerPlan: ${latestPlan.cropName} | ${latestPlan.annualDemand} kg/yr | ${latestPlan.plantsPerBatch} plants every ${latestPlan.sowingInterval}d | Max ${latestPlan.maxPlants} plants | Area ${areas.inlineSummary}`;
       try {
         await navigator.clipboard.writeText(text);
         showToast(t.toastCopiedSummary);
       } catch (e) {
         showToast(text);
       }
+    }
+
+    function escapeICSText(str) {
+      return String(str)
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
     }
 
     function downloadICS() {
@@ -1297,16 +1307,20 @@
       const events = latestPlan.scheduleRows.map((row, idx) => {
         const startStr = formatDateICS(row.sowDate);
         const endStr = formatDateICS(addDays(startDateInput.value || getTodayISO(), idx * latestPlan.sowingInterval + 1));
+        const sowDisp = formatDateDisplay(row.sowDate);
         const plantDisp = formatDateDisplay(row.plantDate);
         const harvestDisp = formatDateDisplay(row.harvestDate);
+        const summary = escapeICSText(t.icsEventTitle(latestPlan.cropName, row.batchNo, row.plants));
+        const description = escapeICSText(t.icsEventDesc(latestPlan.cropName, sowDisp, plantDisp, harvestDisp, row.targetKg));
+
         return [
           "BEGIN:VEVENT",
           `UID:farmerplan-${Date.now()}-${idx}@farmerplan.app`,
           `DTSTAMP:${dtStamp}`,
           `DTSTART;VALUE=DATE:${startStr}`,
           `DTEND;VALUE=DATE:${endStr}`,
-          `SUMMARY:${t.icsEventTitle(latestPlan.cropName, row.batchNo, row.plants)}`,
-          `DESCRIPTION:${t.icsEventDesc(latestPlan.cropName, plantDisp, harvestDisp, row.targetKg)}`,
+          `SUMMARY:${summary}`,
+          `DESCRIPTION:${description}`,
           "END:VEVENT"
         ].join("\r\n");
       });
@@ -1314,17 +1328,20 @@
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//FarmerPlan//Succession Planting Planner//EN",
-        `X-WR-CALNAME:${t.icsCalendarName}`,
+        "PRODID:-//FarmerPlan//Succession Planting Planner//TH",
+        "CALSCALE:GREGORIAN",
+        `X-WR-CALNAME:${escapeICSText(t.icsCalendarName)}`,
         ...events,
         "END:VCALENDAR"
       ].join("\r\n");
 
-      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      // ใส่ UTF-8 BOM เพื่อให้อ่านภาษาไทยในแอปปฏิทินบนมือถือและคอมพิวเตอร์ได้สมบูรณ์ไม่เพี้ยน
+      const blob = new Blob(["\uFEFF" + icsContent], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `farmerplan-${latestPlan.cropId}-${formatDateICS(new Date())}.ics`;
+      const safeName = latestPlan.cropName.replace(/[\\/:*?"<>|\s]+/g, "_");
+      a.download = `${t.icsFilePrefix}-${safeName}-${formatDateICS(new Date())}.ics`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1384,7 +1401,8 @@
 
       if (!savedPlans.length) {
         container.innerHTML = `<div class="saved-item-sub">${t.emptySaved}</div>`;
-        summaryEl.textContent = "";
+        summaryEl.className = "";
+        summaryEl.innerHTML = "";
         return;
       }
 
@@ -1400,14 +1418,14 @@
         const displayTitle = cropObj && item.cropId !== "custom"
           ? (cropObj.name[currentLang] || cropObj.name.th)
           : item.cropName;
-        const itemAreaText = formatAreaValue(item.totalAreaSqm).fullText;
+        const itemAreas = formatAllAreaUnits(item.totalAreaSqm);
 
         const div = document.createElement("div");
         div.className = "saved-item";
         div.innerHTML = `
           <div class="saved-item-main">
             <strong>${displayTitle}</strong>
-            <div class="saved-item-sub">${t.savedSub(item.annualDemand, item.sowingInterval, item.maxPlants, itemAreaText)}</div>
+            <div class="saved-item-sub">${t.savedSub(item.annualDemand, item.sowingInterval, item.maxPlants, itemAreas.inlineSummary)}</div>
           </div>
           <div class="saved-actions">
             <button type="button" class="btn-danger-soft" onclick="removeSavedPlan('${item.id}')">${t.delBtn}</button>
@@ -1416,8 +1434,15 @@
         container.appendChild(div);
       });
 
-      const totalAreaText = formatAreaValue(totalAreaSqm).fullText;
-      summaryEl.textContent = t.totalSummary(savedPlans.length, totalPlants, totalAreaText);
+      const totalAreas = formatAllAreaUnits(totalAreaSqm);
+      summaryEl.className = "total-summary-box";
+      summaryEl.innerHTML = t.totalSummaryHtml(
+        savedPlans.length,
+        totalPlants,
+        totalAreas.sqmStr,
+        totalAreas.raiStr,
+        totalAreas.acreStr
+      );
     }
 
     function applyTranslations() {
@@ -1456,8 +1481,6 @@
       document.getElementById("langThBtn").classList.toggle("active", currentLang === "th");
       document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
 
-      syncAreaUnitOptions();
-
       const currentCropId = cropSelect.value;
       populateCropOptions(currentCropId);
       calculatePlan();
@@ -1473,11 +1496,10 @@
     }
 
     function resetToDefault() {
-      cropSelect.value = "green_oak";
+      cropSelect.value = "cabbage";
       annualDemandInput.value = 26;
       harvestIntervalSelect.value = 7;
       bufferRateInput.value = 15;
-      currentAreaUnit = "sqm";
       startDateInput.value = getTodayISO();
       document.getElementById("customName").value = currentLang === "th" ? "ผักชีฝรั่ง / Culantro" : "Culantro";
       document.getElementById("customHarvestType").value = "single";
@@ -1488,9 +1510,7 @@
       document.getElementById("customSpacing").value = 25;
       try {
         localStorage.removeItem(STORAGE_KEYS.state);
-        localStorage.removeItem(STORAGE_KEYS.areaUnit);
       } catch (e) {}
-      syncAreaUnitOptions();
       calculatePlan();
       showToast(I18N[currentLang].toastReset);
     }
@@ -1502,8 +1522,6 @@
       let savedLang = "th";
       try {
         savedLang = localStorage.getItem(STORAGE_KEYS.lang) || "th";
-        const savedUnit = localStorage.getItem(STORAGE_KEYS.areaUnit);
-        if (savedUnit) currentAreaUnit = savedUnit;
       } catch (e) {}
 
       try {
@@ -1520,7 +1538,9 @@
             if (st.custom.type) document.getElementById("customHarvestType").value = st.custom.type;
             if (st.custom.yieldKg) document.getElementById("customYield").value = st.custom.yieldKg;
             if (st.custom.nurseryDays !== undefined) document.getElementById("customNursery").value = st.custom.nurseryDays;
-            if (st.custom.maturity) document.getElementById("customMaturity").value = st.custom.maturity;
+            if (st.custom.fieldDays || st.custom.maturity) {
+              document.getElementById("customMaturity").value = st.custom.fieldDays || st.custom.maturity;
+            }
             if (st.custom.window) document.getElementById("customWindow").value = st.custom.window;
             if (st.custom.spacingCm) document.getElementById("customSpacing").value = st.custom.spacingCm;
           }
@@ -1531,7 +1551,6 @@
       if (params.get("lang") === "th" || params.get("lang") === "en") {
         savedLang = params.get("lang");
       }
-      if (params.get("unit")) currentAreaUnit = params.get("unit");
       if (params.get("crop")) cropSelect.value = params.get("crop");
       if (params.get("demand")) annualDemandInput.value = params.get("demand");
       if (params.get("interval")) harvestIntervalSelect.value = params.get("interval");
@@ -1554,12 +1573,6 @@
     harvestIntervalSelect.addEventListener("change", calculatePlan);
     bufferRateInput.addEventListener("input", calculatePlan);
     startDateInput.addEventListener("change", calculatePlan);
-    areaUnitSelect.addEventListener("change", () => {
-      currentAreaUnit = areaUnitSelect.value;
-      persistCurrentState();
-      calculatePlan();
-      renderSavedList();
-    });
 
     ["customName", "customHarvestType", "customYield", "customNursery", "customMaturity", "customWindow", "customSpacing"].forEach((id) => {
       document.getElementById(id).addEventListener("input", calculatePlan);
@@ -1578,5 +1591,4 @@
     restoreInitialState();
   </script>
 </body>
-</html>
-
+  </html>
