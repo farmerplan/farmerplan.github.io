@@ -439,14 +439,17 @@
 
     .btn-outline {
       background: #fff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
+      padding: 8px 10px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       width: 100%;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
     }
 
     .btn-danger-soft {
@@ -519,6 +522,33 @@
       font-weight: 700;
     }
 
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     /* Product Grid */
     .product-grid {
       display: grid;
@@ -537,12 +567,12 @@
     }
 
     .product-img {
-      height: 82px;
+      height: 78px;
       border-radius: 10px;
       background: #f0fdf4;
       display: grid;
       place-items: center;
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       margin-bottom: 8px;
     }
 
@@ -559,11 +589,41 @@
       line-height: 1.25;
     }
 
+    .product-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
     .product-price {
       font-size: 0.92rem;
       font-weight: 800;
       color: var(--primary);
       margin-bottom: 8px;
+    }
+
+    .listing-banner {
+      background: #ecfdf5;
+      border: 1px dashed #166534;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .listing-banner h4 {
+      margin: 0 0 2px;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+
+    .listing-banner p {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     /* Articles */
@@ -651,6 +711,7 @@
       margin-bottom: 8px;
       background: #fafcfa;
       font-size: 0.84rem;
+      gap: 8px;
     }
 
     .total-box {
@@ -658,7 +719,7 @@
       border: 1px solid #bbf7d0;
       border-radius: 10px;
       padding: 10px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--primary);
       font-weight: 700;
     }
@@ -833,11 +894,11 @@
 
         <div>
           <label for="expectedYieldKg" id="lblExpectedYield"></label>
-          <input type="number" id="expectedYieldKg" min="0" step="0.1" value="0" />
+          <input type="number" id="expectedYieldKg" min="0" step="0.01" value="0.00" />
           <span class="hint" id="expectedYieldHint"></span>
         </div>
 
-        <button type="button" class="btn-primary" id="btnCalc" onclick="calculatePlan()"></button>
+        <button type="button" class="btn-primary" id="btnCalc" onclick="calculatePlan(true)"></button>
         <button type="button" class="btn-secondary" id="btnSavePlot" onclick="addCurrentToSaved()"></button>
       </div>
 
@@ -906,11 +967,27 @@
       </div>
     </section>
 
-    <!-- TAB 3: SHOP -->
+    <!-- TAB 3: SHOP (Zero-Cost Direct Directory) -->
     <section id="tab-shop" class="tab-view">
       <div class="section-head">
         <h3 id="shopHeading"></h3>
       </div>
+
+      <div class="listing-banner">
+        <div>
+          <h4 id="listingTitle"></h4>
+          <p id="listingDesc"></p>
+        </div>
+        <a class="btn-hero" style="padding:8px 12px; font-size:0.78rem; text-decoration:none;" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" id="listingBtn"></a>
+      </div>
+
+      <div class="filter-row" id="shopFilterRow">
+        <button type="button" class="chip-btn active" data-cat="all" onclick="setShopCategory('all')"></button>
+        <button type="button" class="chip-btn" data-cat="seeds" onclick="setShopCategory('seeds')"></button>
+        <button type="button" class="chip-btn" data-cat="supplies" onclick="setShopCategory('supplies')"></button>
+        <button type="button" class="chip-btn" data-cat="processed" onclick="setShopCategory('processed')"></button>
+      </div>
+
       <div class="product-grid" id="productGrid"></div>
     </section>
 
@@ -1012,7 +1089,7 @@
         featuredHeading: "แนะนำสำหรับเกษตรกร",
         viewAll: "ดูทั้งหมด >",
         promoTitle: "ตลาดเกษตร & สินค้าแปรรูป FarmerPlan",
-        promoDesc: "คัดสรรเมล็ดพันธุ์ ปัจจัยการผลิต และผัก/สมุนไพรแปรรูปพร้อมส่ง",
+        promoDesc: "กระดานฝากขายต้นทุน 0 บาท เชื่อมผู้ผลิตกับผู้ซื้อโดยตรง",
         homeTipTitle: 'เทคนิคนับวันเก็บผลผลิตจาก "วันปลูก"',
         homeTipDesc: "เช่น กะหล่ำปลี เพาะกล้า 21 วัน ย้ายลงแปลงแล้วนับไปอีก 65 วันเก็บตัดได้พอดี",
         secCalcTitle: "1. คำนวณแผนการปลูก",
@@ -1027,7 +1104,7 @@
         lblBuffer: "เผื่อสูญเสีย (%)",
         lblStartDate: "วันที่เริ่มเพาะ",
         lblExpectedYield: "น้ำหนักคาดว่าจะได้รับ (กก.)",
-        expectedYieldHint: "คำนวณอัตโนมัติจากจำนวนต้นและผลผลิตต่อต้น (แก้ไขเองได้เพื่อปรับแผน)",
+        expectedYieldHint: "คำนวณอัตโนมัติ (ทศนิยม 2 ตำแหน่ง) แก้ไขเองได้เพื่อปรับแผน",
         btnCalc: "คำนวณแผนการปลูก",
         btnSavePlot: "+ บันทึกลงรายการแปลงของฉัน",
         secResultTitle: "2. ผลลัพธ์พื้นที่ & ผลผลิต",
@@ -1048,16 +1125,22 @@
         secSavedTitle: "3. รายการแปลงของฉัน (รวมพื้นที่)",
         btnClearSaved: "ล้างทั้งหมด",
         noSaved: "ยังไม่มีรายการแปลงที่บันทึกไว้",
-        totalSummary: "รวมทั้งหมด {plants} ต้น • น้ำหนักคาดว่าจะได้รับ {kg} กก. • {area}",
+        totalSummary: "รวมทั้งหมด {plants} ต้น • น้ำหนักคาดว่าจะได้รับ {kg} กิโลกรัม • {area}",
         delBtn: "ลบ",
-        shopHeading: "ร้านค้าเกษตร & สินค้าแปรรูป",
-        orderBtn: "สั่งซื้อ / สอบถาม",
-        orderToast: "สนใจสั่งซื้อ: ทักแชทเพจ FarmerPlan ได้เลยครับ",
+        shopHeading: "ตลาดเกษตร & สินค้าแปรรูป (ติดต่อตรง)",
+        listingTitle: "เปิดรับฝากขายฟรี (ต้นทุน 0 บาท)",
+        listingDesc: "ส่งรูปสินค้า ราคา จังหวัด และลิงก์ LINE/เพจ มาลงรายการได้",
+        listingBtn: "ฝากขายฟรี",
+        catAll: "ทั้งหมด",
+        catSeeds: "เมล็ดพันธุ์",
+        catSupplies: "ปัจจัยการผลิต",
+        catProcessed: "สินค้าแปรรูป",
+        orderBtn: "ติดต่อร้านค้า",
         knowledgeHeading: "คลังความรู้การเกษตร",
         art1Title: "การนับวันเก็บผลผลิตกะหล่ำปลีให้แม่นยำ",
         art1Desc: "เริ่มเพาะเมล็ดในถาดเพาะประมาณ 21 วัน เมื่อกล้าแข็งแรงจึงย้ายลงแปลง (วันปลูก) และนับจากวันปลูกไปอีก 65 วันจึงจะตัดเก็บผลผลิตได้",
         art2Title: "วิธีแปลงหน่วยพื้นที่แปลงเกษตร",
-        art2Desc: "1 ไร่ = 1,600 ตร.ม. (4 งาน) และ 1 เอเคอร์ ≈ 4,046.86 ตร.ม. (~2.53 ไร่)",
+        art2Desc: "1 ไร่ = 1,600.00 ตร.ม. (4 งาน) และ 1 เอเคอร์ ≈ 4,046.86 ตร.ม. (~2.53 ไร่)",
         art3Title: "หลักการปลูกหมุนเวียนตามปริมาณใช้จริง",
         art3Desc: "แบ่งปลูกเป็นรุ่นย่อยตามความถี่เก็บเกี่ยว เพื่อให้มีผลผลิตสม่ำเสมอตลอดปี",
         authTitle: "สมัครสมาชิก / เข้าสู่ระบบ",
@@ -1109,7 +1192,7 @@
         featuredHeading: "Recommended for Growers",
         viewAll: "View all >",
         promoTitle: "FarmerPlan Agri Shop & Processed Goods",
-        promoDesc: "Curated seeds, farm supplies, and dried vegetables/herbs ready to ship.",
+        promoDesc: "Zero-cost direct listing board connecting growers and buyers.",
         homeTipTitle: 'Counting harvest days from "Transplant Date"',
         homeTipDesc: "For example, cabbage: ~21 days in nursery, then 65 days after transplanting to harvest.",
         secCalcTitle: "1. Crop Plan Calculator",
@@ -1124,7 +1207,7 @@
         lblBuffer: "Loss Buffer (%)",
         lblStartDate: "Sowing Start Date",
         lblExpectedYield: "Expected Yield Weight (kg)",
-        expectedYieldHint: "Auto-calculated from plant count and yield/plant (editable to adjust plan)",
+        expectedYieldHint: "Auto-calculated (2 decimals); editable to adjust plan",
         btnCalc: "Calculate Plan",
         btnSavePlot: "+ Save to My Plots",
         secResultTitle: "2. Area & Yield Results",
@@ -1147,14 +1230,20 @@
         noSaved: "No saved plots yet.",
         totalSummary: "Total {plants} plants • Expected yield {kg} kg • {area}",
         delBtn: "Delete",
-        shopHeading: "Agri Shop & Processed Goods",
-        orderBtn: "Order / Inquire",
-        orderToast: "To order, message the FarmerPlan Facebook Page.",
+        shopHeading: "Agri Shop & Processed (Direct)",
+        listingTitle: "Free Listing (0 THB Cost)",
+        listingDesc: "Submit photos, price, province, and LINE/Page link.",
+        listingBtn: "List Free",
+        catAll: "All",
+        catSeeds: "Seeds",
+        catSupplies: "Supplies",
+        catProcessed: "Processed",
+        orderBtn: "Contact Seller",
         knowledgeHeading: "Farming Knowledge Base",
         art1Title: "Accurate Cabbage Harvest Timing",
         art1Desc: "Sow in trays for ~21 days, transplant to the plot, then count ~65 days after transplanting to harvest.",
         art2Title: "Converting Farm Area Units",
-        art2Desc: "1 Rai = 1,600 m² (4 Ngan) and 1 Acre ≈ 4,046.86 m² (~2.53 Rai).",
+        art2Desc: "1 Rai = 1,600.00 m² (4 Ngan) and 1 Acre ≈ 4,046.86 m² (~2.53 Rai).",
         art3Title: "Succession Planting Basics",
         art3Desc: "Stagger batches by harvest interval so you have steady supply all year.",
         authTitle: "Sign Up / Sign In",
@@ -1201,10 +1290,46 @@
     ];
 
     const PRODUCTS = [
-      { cat: { th: "เมล็ดพันธุ์", en: "Seeds" }, name: { th: "เมล็ดพันธุ์กะหล่ำปลี (ซอง)", en: "Cabbage Seeds (Packet)" }, price: { th: "45 บาท", en: "45 THB" }, icon: "🥬" },
-      { cat: { th: "ปัจจัยการผลิต", en: "Supplies" }, name: { th: "ถาดเพาะกล้า 104 หลุม", en: "104-Cell Seedling Tray" }, price: { th: "35 บาท", en: "35 THB" }, icon: "🪴" },
-      { cat: { th: "สินค้าแปรรูป", en: "Processed" }, name: { th: "พริกขี้หนูอบแห้ง / ป่น", en: "Dried / Ground Chili" }, price: { th: "89 บาท", en: "89 THB" }, icon: "🌶️" },
-      { cat: { th: "สินค้าแปรรูป", en: "Processed" }, name: { th: "กะเพราอบแห้งพร้อมปรุง", en: "Dried Holy Basil" }, price: { th: "65 บาท", en: "65 THB" }, icon: "🌿" }
+      {
+        catKey: "seeds",
+        cat: { th: "เมล็ดพันธุ์", en: "Seeds" },
+        name: { th: "เมล็ดพันธุ์กะหล่ำปลี (ซอง)", en: "Cabbage Seeds (Packet)" },
+        seller: { th: "สวนดอยเขียว", en: "Doi Khiao Farm" },
+        province: { th: "แพร่", en: "Phrae" },
+        price: { th: "45.00 บาท", en: "45.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🥬"
+      },
+      {
+        catKey: "supplies",
+        cat: { th: "ปัจจัยการผลิต", en: "Supplies" },
+        name: { th: "ถาดเพาะกล้า 104 หลุม", en: "104-Cell Seedling Tray" },
+        seller: { th: "ร้านกล้าดีเกษตร", en: "Kla Dee Supplies" },
+        province: { th: "เชียงใหม่", en: "Chiang Mai" },
+        price: { th: "35.00 บาท", en: "35.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🪴"
+      },
+      {
+        catKey: "processed",
+        cat: { th: "สินค้าแปรรูป", en: "Processed" },
+        name: { th: "พริกขี้หนูอบแห้ง / ป่น (200 ก.)", en: "Dried / Ground Chili (200g)" },
+        seller: { th: "วิสาหกิจบ้านสวน", en: "Baan Suan Co-op" },
+        province: { th: "น่าน", en: "Nan" },
+        price: { th: "89.00 บาท", en: "89.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🌶️"
+      },
+      {
+        catKey: "processed",
+        cat: { th: "สินค้าแปรรูป", en: "Processed" },
+        name: { th: "กะเพราอบแห้งพร้อมปรุง (100 ก.)", en: "Dried Holy Basil (100g)" },
+        seller: { th: "ครัวเรือนเกษตร", en: "Homestead Herbs" },
+        province: { th: "ลำปาง", en: "Lampang" },
+        price: { th: "65.00 บาท", en: "65.00 THB" },
+        contactUrl: "https://www.facebook.com/",
+        icon: "🌿"
+      }
     ];
 
     const MONTHS_SHORT = {
@@ -1217,11 +1342,17 @@
     const AREA_MODES = ["all", "sqm", "rai", "acre"];
 
     let currentLang = "th";
+    let shopCategory = "all";
     let areaModeIdx = 0;
     let savedPlans = [];
     let latestPlan = null;
     let manualExpectedYield = null;
     let toastTimer = null;
+
+    function formatDec2(val) {
+      const n = Number(val);
+      return (Number.isFinite(n) ? n : 0).toFixed(2);
+    }
 
     function t(key, vars = {}) {
       let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.th[key] || key;
@@ -1254,7 +1385,6 @@
 
       const mapText = {
         headerWelcome: "welcome",
-        notifBtnTitle: "noNotif",
         heroTopText: "heroTop",
         heroHeadline: "heroHeadline",
         heroCtaBtn: "heroCta",
@@ -1295,6 +1425,9 @@
         secSavedTitle: "secSavedTitle",
         btnClearSaved: "btnClearSaved",
         shopHeading: "shopHeading",
+        listingTitle: "listingTitle",
+        listingDesc: "listingDesc",
+        listingBtn: "listingBtn",
         knowledgeHeading: "knowledgeHeading",
         art1Title: "art1Title",
         art1Desc: "art1Desc",
@@ -1337,6 +1470,13 @@
         if (el) el.innerHTML = t(key);
       });
 
+      const catLabels = { all: "catAll", seeds: "catSeeds", supplies: "catSupplies", processed: "catProcessed" };
+      document.querySelectorAll("#shopFilterRow .chip-btn").forEach(btn => {
+        const c = btn.getAttribute("data-cat");
+        btn.textContent = t(catLabels[c]);
+        btn.classList.toggle("active", c === shopCategory);
+      });
+
       document.querySelectorAll("#harvestInterval option").forEach(opt => {
         const k = opt.getAttribute("data-i18n");
         if (k) opt.textContent = t(k);
@@ -1354,6 +1494,12 @@
       renderSaved();
       renderProducts();
       updateAuthUI();
+    }
+
+    function setShopCategory(cat) {
+      shopCategory = cat;
+      applyLanguageUI();
+      renderProducts();
     }
 
     function getTodayISO() {
@@ -1380,13 +1526,14 @@
     }
 
     function formatAreas(sqm) {
-      const rai = (sqm / SQM_PER_RAI).toFixed(4).replace(/\.?0+$/, "") || "0";
-      const acre = (sqm / SQM_PER_ACRE).toFixed(4).replace(/\.?0+$/, "") || "0";
+      const sqmStr = formatDec2(sqm);
+      const rai = formatDec2(sqm / SQM_PER_RAI);
+      const acre = formatDec2(sqm / SQM_PER_ACRE);
       return {
-        sqmStr: sqm.toFixed(2),
+        sqmStr,
         rai,
         acre,
-        inline: `${sqm.toFixed(2)} ${t("sqmUnit")} • ${rai} ${t("raiUnit")} • ${acre} ${t("acreUnit")}`
+        inline: `${sqmStr} ${t("sqmUnit")} • ${rai} ${t("raiUnit")} • ${acre} ${t("acreUnit")}`
       };
     }
 
@@ -1439,7 +1586,7 @@
       document.getElementById("cropMetaHint").textContent = t("cropMeta", {
         nursery: crop.nurseryDays,
         field: crop.fieldDays,
-        yield: crop.yieldKg
+        yield: formatDec2(crop.yieldKg)
       });
 
       const yieldPerHarvest = demand / (365 / interval);
@@ -1461,7 +1608,7 @@
       if (manualExpectedYield !== null && !syncManualInput) {
         expectedYieldKg = manualExpectedYield;
       } else {
-        expectedYieldInput.value = autoExpectedKg;
+        expectedYieldInput.value = formatDec2(autoExpectedKg);
         manualExpectedYield = null;
       }
 
@@ -1471,9 +1618,9 @@
       document.getElementById("resultCropTitle").textContent = crop.name[currentLang];
       document.getElementById("statPlantsPerBatch").textContent = plantsPerBatch;
       document.getElementById("statBatchFreq").textContent = t("everyDays", { n: sowingInterval });
-      document.getElementById("statYieldPerHarvest").textContent = yieldPerHarvest.toFixed(2);
+      document.getElementById("statYieldPerHarvest").textContent = formatDec2(yieldPerHarvest);
       document.getElementById("statMaxPlants").textContent = maxPlants;
-      document.getElementById("statExpectedYield").textContent = Number(expectedYieldKg || 0).toFixed(2);
+      document.getElementById("statExpectedYield").textContent = formatDec2(expectedYieldKg);
 
       const tbody = document.getElementById("scheduleBody");
       tbody.innerHTML = "";
@@ -1483,7 +1630,7 @@
         const sowDate = addDays(startDate, offset);
         const plantDate = addDays(startDate, offset + crop.nurseryDays);
         const harvestDate = addDays(startDate, offset + crop.nurseryDays + crop.fieldDays);
-        const batchKg = (plantsPerBatch * crop.yieldKg * (1 - bufferPct / 100)).toFixed(2);
+        const batchKg = formatDec2(plantsPerBatch * crop.yieldKg * (1 - bufferPct / 100));
         rows.push({ batchNo: i + 1, sowDate, plantDate, harvestDate, plants: plantsPerBatch, batchKg });
         tbody.innerHTML += `<tr><td><strong>${t("batchPrefix")} ${i+1}</strong></td><td>${formatDateDisplay(sowDate)}</td><td>${formatDateDisplay(plantDate)}</td><td>${formatDateDisplay(harvestDate)}</td><td>${plantsPerBatch}</td></tr>`;
       }
@@ -1494,7 +1641,7 @@
         demand,
         sowingInterval,
         maxPlants,
-        expectedYieldKg: Number(expectedYieldKg || 0),
+        expectedYieldKg: Number(formatDec2(expectedYieldKg)),
         sqm,
         rows,
         startDate
@@ -1570,21 +1717,23 @@
         totalPlants += p.maxPlants;
         totalSqm += p.sqm;
         totalKg += pKg;
-        return `<div class="saved-item"><div><strong>${displayCropName}</strong><div style="font-size:0.75rem; color:var(--muted);">${p.maxPlants} ${t("unitPlants")} • ${pKg.toFixed(2)} ${t("unitKg")} • ${formatAreas(p.sqm).inline}</div></div><button class="btn-danger-soft" onclick="removeSaved('${p.id}')">${t("delBtn")}</button></div>`;
+        return `<div class="saved-item"><div><strong>${displayCropName}</strong><div style="font-size:0.75rem; color:var(--muted);">${p.maxPlants} ${t("unitPlants")} • ${formatDec2(pKg)} ${t("unitKg")} • ${formatAreas(p.sqm).inline}</div></div><button class="btn-danger-soft" onclick="removeSaved('${p.id}')">${t("delBtn")}</button></div>`;
       }).join("");
-      sum.innerHTML = `<div class="total-box">${t("totalSummary", { plants: totalPlants, kg: totalKg.toFixed(2), area: formatAreas(totalSqm).inline })}</div>`;
+      sum.innerHTML = `<div class="total-box">${t("totalSummary", { plants: totalPlants, kg: formatDec2(totalKg), area: formatAreas(totalSqm).inline })}</div>`;
     }
 
     function renderProducts() {
-      document.getElementById("productGrid").innerHTML = PRODUCTS.map(p => `
+      const list = shopCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.catKey === shopCategory);
+      document.getElementById("productGrid").innerHTML = list.map(p => `
         <div class="product-card">
           <div>
             <div class="product-img">${p.icon}</div>
             <div class="product-cat">${p.cat[currentLang]}</div>
             <div class="product-name">${p.name[currentLang]}</div>
+            <div class="product-meta">${p.seller[currentLang]} • ${p.province[currentLang]}</div>
             <div class="product-price">${p.price[currentLang]}</div>
           </div>
-          <button type="button" class="btn-outline" onclick="showToast(t('orderToast'))">${t("orderBtn")}</button>
+          <a class="btn-outline" href="${p.contactUrl}" target="_blank" rel="noopener noreferrer">${t("orderBtn")}</a>
         </div>
       `).join("");
     }
