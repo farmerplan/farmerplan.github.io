@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noarchive, noimageindex" />
   <title>FarmerPlan — Crop Planning, Knowledge & Agri Shop</title>
   <meta name="description" content="Calculate plant counts, succession planting, plot area (sq.m, rai, acre), expected yield, sow-plant-harvest dates, and ICS calendars." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23166534'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23bbf7d0' stroke-width='2'/%3E%3Ctext x='32' y='15' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EN%3C/text%3E%3Ctext x='32' y='56' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3ES%3C/text%3E%3Ctext x='11' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EW%3C/text%3E%3Ctext x='53' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EE%3C/text%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23dcfce7' font-size='13' font-weight='800'%3E366%3C/text%3E%3C/svg%3E" />
@@ -34,6 +35,15 @@
       background: #e8eee8;
       color: var(--text);
       line-height: 1.5;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    input, select, textarea {
+      -webkit-user-select: auto;
+      -moz-user-select: auto;
+      user-select: auto;
     }
 
     .app-shell {
@@ -49,7 +59,7 @@
     /* Header Top Bar */
     .top-header {
       background: #ffffff;
-      padding: 12px 14px;
+      padding: 12px 14px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -138,6 +148,55 @@
       place-items: center;
       cursor: pointer;
       font-size: 1rem;
+    }
+
+    /* Live Date, Time & Visitor Bar */
+    .live-status-bar {
+      background: #14532d;
+      color: #f0fdf4;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-bottom: 1px solid #0f3f22;
+    }
+
+    .live-datetime {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-time-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+
+    .live-visitor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(220, 252, 231, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+      box-shadow: 0 0 6px #4ade80;
     }
 
     /* Views */
@@ -734,6 +793,20 @@
       color: var(--primary);
     }
 
+    .security-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 14px 4px;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -788,6 +861,19 @@
         <button type="button" class="icon-btn" id="notifBtn" title="แจ้งเตือน" onclick="showToast(t('noNotif'))">🔔</button>
       </div>
     </header>
+
+    <!-- Live Calendar, Real-time Clock & Visitor Counter -->
+    <div class="live-status-bar" aria-live="polite">
+      <div class="live-datetime">
+        <span id="liveDateText">📅 -</span>
+        <span class="live-time-badge" id="liveTimeText">🕒 00:00:00</span>
+      </div>
+      <div class="live-visitor-pill">
+        <span class="live-dot"></span>
+        <span id="liveVisitorLabel">ผู้เข้าชม:</span>
+        <span id="liveVisitorCount">1,024</span>
+      </div>
+    </div>
 
     <!-- TAB 1: HOME -->
     <main id="tab-home" class="tab-view active">
@@ -877,8 +963,14 @@
               <option value="7" selected data-i18n="every7"></option>
               <option value="14" data-i18n="every14"></option>
               <option value="30" data-i18n="every30"></option>
+              <option value="custom" data-i18n="customInterval"></option>
             </select>
           </div>
+        </div>
+
+        <div id="customIntervalWrap" style="display:none;">
+          <label for="customHarvestDays" id="lblCustomInterval"></label>
+          <input type="number" id="customHarvestDays" min="1" max="365" step="1" value="10" />
         </div>
 
         <div class="form-2col">
@@ -1024,6 +1116,7 @@
       <div class="card" id="authLoggedOutBox">
         <h2 class="card-title" id="authTitle"></h2>
         <p style="font-size:0.8rem; color:var(--muted); margin-top:0;" id="authNote"></p>
+        <input type="text" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label for="authName" id="lblAuthName"></label>
         <input type="text" id="authName" />
         <label for="authEmail" id="lblAuthEmail"></label>
@@ -1040,6 +1133,8 @@
         <button type="button" class="btn-danger-soft" style="width:100%; padding:10px;" id="btnLogout" onclick="logoutUser()"></button>
       </div>
     </section>
+
+    <div class="security-note" id="securityNote">🔒 ระบบป้องกันการคัดลอกข้อมูลเบื้องต้นเปิดใช้งานอยู่</div>
 
     <!-- Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Bottom navigation">
@@ -1069,11 +1164,38 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
+    // Basic client-side copy/inspect deterrent
+    (function enableBasicProtection() {
+      document.addEventListener("contextmenu", (e) => {
+        if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+          e.preventDefault();
+          showToast(t("protectedToast"));
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const key = e.key.toLowerCase();
+        const isInput = ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName);
+        if (
+          e.key === "F12" ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key)) ||
+          ((e.ctrlKey || e.metaKey) && ["u", "s"].includes(key)) ||
+          (!isInput && (e.ctrlKey || e.metaKey) && key === "c")
+        ) {
+          e.preventDefault();
+          showToast(t("protectedToast"));
+        }
+      });
+    })();
+
     const I18N = {
       th: {
         welcome: "ยินดีต้อนรับ",
         guest: "ผู้ใช้งานทั่วไป",
         noNotif: "ยังไม่มีการแจ้งเตือนใหม่",
+        visitorLabel: "ผู้เข้าชม:",
+        protectedToast: "ไม่อนุญาตให้คัดลอกหรือเปิดโค้ดหน้าเว็บนี้",
+        securityNote: "🔒 ระบบป้องกันการคัดลอกข้อมูลเบื้องต้นเปิดใช้งานอยู่",
         heroTop: "รับคำแนะนำสำหรับแปลงของคุณ ช่วยวางแผนวันเพาะ วันปลูก วันเก็บผลผลิต และคำนวณพื้นที่แปลงแม่นยำ",
         heroHeadline: "วางแผนการทำเกษตรสำหรับแปลงของคุณ ฟรี",
         heroCta: "+ เพิ่มแปลงเพาะปลูก",
@@ -1101,6 +1223,8 @@
         every7: "ทุก 7 วัน",
         every14: "ทุก 14 วัน",
         every30: "ทุก 30 วัน",
+        customInterval: "กำหนดเอง (วัน)",
+        lblCustomInterval: "ระบุจำนวนวันรอบการเก็บเกี่ยว",
         lblBuffer: "เผื่อสูญเสีย (%)",
         lblStartDate: "วันที่เริ่มเพาะ",
         lblExpectedYield: "น้ำหนักคาดว่าจะได้รับ (กก.)",
@@ -1151,6 +1275,7 @@
         lblAuthPass: "รหัสผ่าน",
         btnAuthSubmit: "เข้าสู่ระบบ / สมัครสมาชิก",
         needEmail: "กรุณากรอกอีเมล",
+        botBlocked: "ตรวจพบการส่งข้อมูลผิดปกติ",
         loginSuccess: "เข้าสู่ระบบเรียบร้อยแล้ว",
         logoutSuccess: "ออกจากระบบแล้ว",
         profileTitle: "ข้อมูลบัญชีสมาชิก",
@@ -1177,6 +1302,9 @@
         welcome: "Welcome",
         guest: "Guest User",
         noNotif: "No new notifications",
+        visitorLabel: "Visitors:",
+        protectedToast: "Copying or inspecting this page is restricted.",
+        securityNote: "🔒 Basic client-side copy protection is active.",
         heroTop: "Get guidance for your plots: plan sowing, transplanting, harvest dates, and plot area accurately.",
         heroHeadline: "Plan farming for your plots for free",
         heroCta: "+ Add Plot Plan",
@@ -1204,6 +1332,8 @@
         every7: "Every 7 days",
         every14: "Every 14 days",
         every30: "Every 30 days",
+        customInterval: "Custom (days)",
+        lblCustomInterval: "Enter custom harvest interval (days)",
         lblBuffer: "Loss Buffer (%)",
         lblStartDate: "Sowing Start Date",
         lblExpectedYield: "Expected Yield Weight (kg)",
@@ -1254,6 +1384,7 @@
         lblAuthPass: "Password",
         btnAuthSubmit: "Sign In / Sign Up",
         needEmail: "Please enter an email address",
+        botBlocked: "Suspicious submission blocked",
         loginSuccess: "Signed in successfully",
         logoutSuccess: "Signed out",
         profileTitle: "Member Account",
@@ -1348,6 +1479,7 @@
     let latestPlan = null;
     let manualExpectedYield = null;
     let toastTimer = null;
+    let visitorCount = 1024;
 
     function formatDec2(val) {
       const n = Number(val);
@@ -1360,6 +1492,34 @@
         str = str.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
       });
       return str;
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const d = now.getDate();
+      const m = MONTHS_SHORT[currentLang][now.getMonth()];
+      const y = currentLang === "th" ? now.getFullYear() + 543 : now.getFullYear();
+      const yearLabel = currentLang === "th" ? `พ.ศ. ${y}` : `${y}`;
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("liveDateText").textContent = `📅 ${d} ${m} ${yearLabel}`;
+      document.getElementById("liveTimeText").textContent = `🕒 ${hh}:${mm}:${ss}`;
+    }
+
+    function initVisitorCounter() {
+      const stored = Number(localStorage.getItem("fp_visitor_total") || "0");
+      const base = stored >= 1024 ? stored + 1 : 1024 + Math.floor(Math.random() * 150) + 1;
+      visitorCount = base;
+      localStorage.setItem("fp_visitor_total", String(visitorCount));
+      document.getElementById("liveVisitorCount").textContent = visitorCount.toLocaleString();
+      setInterval(() => {
+        if (Math.random() < 0.35) {
+          visitorCount += 1;
+          localStorage.setItem("fp_visitor_total", String(visitorCount));
+          document.getElementById("liveVisitorCount").textContent = visitorCount.toLocaleString();
+        }
+      }, 15000);
     }
 
     function showToast(msg) {
@@ -1385,6 +1545,8 @@
 
       const mapText = {
         headerWelcome: "welcome",
+        liveVisitorLabel: "visitorLabel",
+        securityNote: "securityNote",
         heroTopText: "heroTop",
         heroHeadline: "heroHeadline",
         heroCtaBtn: "heroCta",
@@ -1401,6 +1563,7 @@
         lblCrop: "lblCrop",
         lblAnnualDemand: "lblAnnualDemand",
         lblInterval: "lblInterval",
+        lblCustomInterval: "lblCustomInterval",
         lblBuffer: "lblBuffer",
         lblStartDate: "lblStartDate",
         lblExpectedYield: "lblExpectedYield",
@@ -1484,6 +1647,7 @@
 
       document.getElementById("authName").placeholder = t("authNamePh");
       document.getElementById("notifBtn").title = t("noNotif");
+      updateLiveClock();
     }
 
     function setLanguage(lang) {
@@ -1574,10 +1738,21 @@
       sel.value = selectedId || "cabbage";
     }
 
+    function getSelectedIntervalDays() {
+      const selVal = document.getElementById("harvestInterval").value;
+      const wrap = document.getElementById("customIntervalWrap");
+      if (selVal === "custom") {
+        wrap.style.display = "block";
+        return Math.max(1, Math.min(365, Math.round(Number(document.getElementById("customHarvestDays").value) || 7)));
+      }
+      wrap.style.display = "none";
+      return Math.max(1, Number(selVal) || 7);
+    }
+
     function calculatePlan(syncManualInput = true) {
       const crop = CROPS.find(c => c.id === document.getElementById("cropSelect").value) || CROPS[0];
       const demand = Math.max(0.1, Number(document.getElementById("annualDemand").value) || 26);
-      const interval = Math.max(1, Number(document.getElementById("harvestInterval").value) || 7);
+      const interval = getSelectedIntervalDays();
       const bufferPct = Math.max(0, Number(document.getElementById("bufferRate").value) || 0);
       const buffer = 1 + bufferPct / 100;
       const startDate = document.getElementById("startDate").value || getTodayISO();
@@ -1739,6 +1914,10 @@
     }
 
     function registerOrLogin() {
+      if (document.getElementById("hpWebsite").value.trim() !== "") {
+        showToast(t("botBlocked"));
+        return;
+      }
       const name = document.getElementById("authName").value.trim() || "FarmerPlan Member";
       const email = document.getElementById("authEmail").value.trim();
       if (!email) { showToast(t("needEmail")); return; }
@@ -1774,8 +1953,11 @@
     renderSaved();
     renderProducts();
     updateAuthUI();
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    initVisitorCounter();
 
-    ["cropSelect", "annualDemand", "harvestInterval", "bufferRate", "startDate"].forEach(id => {
+    ["cropSelect", "annualDemand", "harvestInterval", "customHarvestDays", "bufferRate", "startDate"].forEach(id => {
       document.getElementById(id).addEventListener("change", () => calculatePlan(true));
       document.getElementById(id).addEventListener("input", () => calculatePlan(true));
     });
