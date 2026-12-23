@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FarmerPlan — แพลตฟอร์มวางแผนการเพาะปลูก คลังความรู้ และตลาดเกษตร</title>
-  <meta name="description" content="คำนวณจำนวนต้น รอบการปลูกหมุนเวียน พื้นที่แปลง (ตร.ม. ไร่ เอเคอร์) ตารางวันเพาะ วันปลูก วันเก็บผลผลิต พร้อมคลังความรู้และสินค้าเกษตร" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23166534'/%3E%3Cpath d='M32 48V24M32 34c-8 0-14-5-14-13 8 0 14 5 14 13zm0-4c0-9 6-15 15-15 0 9-6 15-15 15z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>FarmerPlan — Crop Planning, Knowledge & Agri Shop</title>
+  <meta name="description" content="Calculate plant counts, succession planting, plot area (sq.m, rai, acre), expected yield, sow-plant-harvest dates, and ICS calendars." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23166534'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23bbf7d0' stroke-width='2'/%3E%3Ctext x='32' y='15' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EN%3C/text%3E%3Ctext x='32' y='56' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3ES%3C/text%3E%3Ctext x='11' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EW%3C/text%3E%3Ctext x='53' y='35' text-anchor='middle' fill='%23ffffff' font-size='8' font-weight='700'%3EE%3C/text%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23dcfce7' font-size='13' font-weight='800'%3E366%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f4f7f2;
@@ -49,37 +49,59 @@
     /* Header Top Bar */
     .top-header {
       background: #ffffff;
-      padding: 14px 16px 12px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
     }
 
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-366 {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(22, 101, 52, 0.22);
+    }
+
     .welcome-area h1 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text);
       line-height: 1.2;
     }
 
     .location-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
       display: flex;
       align-items: center;
       gap: 4px;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .lang-pill {
@@ -94,7 +116,7 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.74rem;
       padding: 4px 9px;
       border-radius: 999px;
@@ -136,7 +158,7 @@
 
     /* Hero Banner */
     .hero-banner {
-      background: linear-gradient(125deg, rgba(16, 65, 35, 0.88), rgba(22, 101, 52, 0.78)),
+      background: linear-gradient(125deg, rgba(16, 65, 35, 0.9), rgba(22, 101, 52, 0.8)),
                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Crect width='600' height='240' fill='%23166534'/%3E%3Cpath d='M0 180 Q150 120 300 170 T600 150 L600 240 L0 240 Z' fill='%2315803d' opacity='0.6'/%3E%3Cpath d='M0 210 Q200 160 400 200 T600 190 L600 240 L0 240 Z' fill='%2314532d' opacity='0.8'/%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
@@ -149,7 +171,7 @@
 
     .hero-top-text {
       font-size: 0.82rem;
-      opacity: 0.92;
+      opacity: 0.94;
       margin: 0 0 14px;
     }
 
@@ -163,9 +185,9 @@
 
     .hero-bottom-row h2 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       line-height: 1.3;
-      max-width: 220px;
+      max-width: 240px;
     }
 
     .btn-hero {
@@ -174,7 +196,7 @@
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -191,7 +213,7 @@
 
     .section-head h3 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -239,7 +261,7 @@
       right: 6px;
       background: var(--badge-new);
       color: #fff;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 999px;
@@ -257,13 +279,52 @@
     }
 
     .tool-label {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
     }
 
-    /* Promo Banner Slider */
+    /* Area White-Green Button */
+    .area-green-btn {
+      width: 100%;
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 4px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(22, 101, 52, 0.08);
+    }
+
+    .area-green-btn .area-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      opacity: 0.88;
+    }
+
+    .area-green-btn .area-main {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .area-green-btn .area-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    /* Promo Banner */
     .promo-card {
       background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
       border: 1px solid #bbf7d0;
@@ -402,9 +463,9 @@
     /* Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .stat-box {
@@ -421,7 +482,7 @@
     }
 
     .stat-value {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--primary);
     }
@@ -638,73 +699,87 @@
   <div class="app-shell">
     <!-- Top Header -->
     <header class="top-header">
-      <div class="welcome-area">
-        <h1 id="headerWelcome">ยินดีต้อนรับ</h1>
-        <div class="location-sub">🌱 FarmerPlan • <span id="userGreetingName">ผู้ใช้งานทั่วไป</span></div>
+      <div class="brand-left">
+        <!-- FarmerPlan 366 Compass Logo -->
+        <svg class="logo-366" viewBox="0 0 64 64" aria-label="FarmerPlan 366 Logo">
+          <circle cx="32" cy="32" r="31" fill="#166534" />
+          <circle cx="32" cy="32" r="27" fill="none" stroke="#bbf7d0" stroke-width="1.6" />
+          <path d="M32 7l2.6 5.2h-5.2zM57 32l-5.2 2.6v-5.2zM32 57l-2.6-5.2h5.2zM7 32l5.2-2.6v5.2z" fill="#ffffff" />
+          <text x="32" y="18" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">N</text>
+          <text x="51" y="34.5" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">E</text>
+          <text x="32" y="51.5" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">S</text>
+          <text x="13" y="34.5" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">W</text>
+          <circle cx="32" cy="32" r="11.5" fill="#14532d" stroke="#86efac" stroke-width="1.2" />
+          <text x="32" y="36" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">366</text>
+        </svg>
+
+        <div class="welcome-area">
+          <h1 id="headerWelcome">ยินดีต้อนรับ</h1>
+          <div class="location-sub">🌱 FarmerPlan • <span id="userGreetingName">ผู้ใช้งานทั่วไป</span></div>
+        </div>
       </div>
+
       <div class="header-actions">
         <div class="lang-pill">
           <button type="button" class="lang-btn active" id="langThBtn" onclick="setLanguage('th')">TH</button>
           <button type="button" class="lang-btn" id="langEnBtn" onclick="setLanguage('en')">EN</button>
         </div>
-        <button type="button" class="icon-btn" title="แจ้งเตือน" onclick="showToast('ยังไม่มีการแจ้งเตือนใหม่')">🔔</button>
+        <button type="button" class="icon-btn" id="notifBtn" title="แจ้งเตือน" onclick="showToast(t('noNotif'))">🔔</button>
       </div>
     </header>
 
-    <!-- TAB 1: HOME (หน้าหลัก) -->
+    <!-- TAB 1: HOME -->
     <main id="tab-home" class="tab-view active">
       <section class="hero-banner">
-        <p class="hero-top-text" id="heroTopText">
-          รับคำแนะนำสำหรับแปลงของคุณ ให้เราช่วยวางแผนวันเพาะ วันปลูก วันเก็บผลผลิต และคำนวณพื้นที่แปลงแม่นยำ
-        </p>
+        <p class="hero-top-text" id="heroTopText"></p>
         <div class="hero-bottom-row">
-          <h2 id="heroHeadline">วางแผนการทำเกษตรสำหรับแปลงของคุณ ฟรี</h2>
-          <button type="button" class="btn-hero" onclick="switchTab('plots')">+ เพิ่มแปลงเพาะปลูก</button>
+          <h2 id="heroHeadline"></h2>
+          <button type="button" class="btn-hero" id="heroCtaBtn" onclick="switchTab('plots')"></button>
         </div>
       </section>
 
       <div class="section-head">
-        <h3>เครื่องมือ</h3>
+        <h3 id="toolsHeading"></h3>
       </div>
 
       <div class="tools-grid">
         <div class="tool-item" onclick="switchTab('plots')">
           <div class="tool-icon">🌾</div>
-          <div class="tool-label">วางแผนปลูก<br>หมุนเวียน</div>
+          <div class="tool-label" id="toolPlan"></div>
         </div>
-        <div class="tool-item" onclick="switchTab('plots'); document.getElementById('statAreaSqm').scrollIntoView({behavior:'smooth'});">
+        <div class="tool-item" onclick="switchTab('plots'); document.getElementById('areaGreenBtn').scrollIntoView({behavior:'smooth'});">
           <div class="tool-icon">📐</div>
-          <div class="tool-label">วัดพื้นที่เกษตร<br>(ตร.ม./ไร่/เอเคอร์)</div>
+          <div class="tool-label" id="toolArea"></div>
         </div>
         <div class="tool-item" onclick="switchTab('shop')">
-          <span class="tool-badge">ใหม่</span>
+          <span class="tool-badge" id="badgeNew"></span>
           <div class="tool-icon">🛒</div>
-          <div class="tool-label">สินค้าเกษตร<br>& แปรรูป</div>
+          <div class="tool-label" id="toolShop"></div>
         </div>
         <div class="tool-item" onclick="downloadICS()">
           <div class="tool-icon">📅</div>
-          <div class="tool-label">ดาวน์โหลด<br>ปฏิทิน (.ics)</div>
+          <div class="tool-label" id="toolIcs"></div>
         </div>
         <div class="tool-item" onclick="switchTab('knowledge')">
           <div class="tool-icon">📚</div>
-          <div class="tool-label">คลังความรู้<br>การปลูก</div>
+          <div class="tool-label" id="toolKnowledge"></div>
         </div>
-        <div class="tool-item" onclick="showToast('ระบบโรงเพาะกล้า (เว็บแยก) กำลังพัฒนาเร็วๆ นี้')">
-          <span class="tool-badge">เร็วๆ นี้</span>
+        <div class="tool-item" onclick="showToast(t('nurserySoon'))">
+          <span class="tool-badge" id="badgeSoon"></span>
           <div class="tool-icon">🏡</div>
-          <div class="tool-label">โรงเพาะกล้า<br>(Nursery)</div>
+          <div class="tool-label" id="toolNursery"></div>
         </div>
       </div>
 
       <div class="section-head">
-        <h3>แนะนำสำหรับเกษตรกร</h3>
-        <button type="button" class="link-more" onclick="switchTab('shop')">ดูทั้งหมด ></button>
+        <h3 id="featuredHeading"></h3>
+        <button type="button" class="link-more" id="viewAllBtn" onclick="switchTab('shop')"></button>
       </div>
 
       <div class="promo-card" onclick="switchTab('shop')">
         <div>
-          <h4>ตลาดเกษตร & สินค้าแปรรูป FarmerPlan</h4>
-          <p>คัดสรรเมล็ดพันธุ์ ปัจจัยการผลิต และผัก/สมุนไพรแปรรูปพร้อมส่ง</p>
+          <h4 id="promoTitle"></h4>
+          <p id="promoDesc"></p>
         </div>
         <div class="promo-emoji">🥬🧺</div>
       </div>
@@ -712,93 +787,108 @@
       <div class="article-card" onclick="switchTab('knowledge')" style="cursor:pointer;">
         <div class="article-icon">💡</div>
         <div>
-          <h4>เทคนิคนับวันเก็บผลผลิตจาก "วันปลูก"</h4>
-          <p>เช่น กะหล่ำปลี เพาะกล้า 21 วัน ย้ายลงแปลงแล้วนับไปอีก 65 วันเก็บตัดได้พอดี</p>
+          <h4 id="homeTipTitle"></h4>
+          <p id="homeTipDesc"></p>
         </div>
       </div>
     </main>
 
-    <!-- TAB 2: MY PLOTS / PLANNER (แปลงของฉัน) -->
+    <!-- TAB 2: MY PLOTS / PLANNER -->
     <section id="tab-plots" class="tab-view">
       <div class="card">
         <h2 class="card-title">
-          <span>1. คำนวณแผนการปลูก</span>
-          <span class="badge-chip" id="cropTypeBadge">เก็บเกี่ยวครั้งเดียว</span>
+          <span id="secCalcTitle"></span>
+          <span class="badge-chip" id="cropTypeBadge"></span>
         </h2>
 
-        <label for="cropSelect">เลือกชนิดพืช</label>
+        <label for="cropSelect" id="lblCrop"></label>
         <select id="cropSelect"></select>
         <span class="hint" id="cropMetaHint"></span>
 
         <div class="form-2col">
           <div>
-            <label for="annualDemand">ใช้จริงต่อปี (กก./ปี)</label>
+            <label for="annualDemand" id="lblAnnualDemand"></label>
             <input type="number" id="annualDemand" min="0.5" step="0.5" value="26" />
           </div>
           <div>
-            <label for="harvestInterval">เก็บเกี่ยวทุก (วัน)</label>
+            <label for="harvestInterval" id="lblInterval"></label>
             <select id="harvestInterval">
-              <option value="7" selected>ทุก 7 วัน</option>
-              <option value="14">ทุก 14 วัน</option>
-              <option value="30">ทุก 30 วัน</option>
+              <option value="7" selected data-i18n="every7"></option>
+              <option value="14" data-i18n="every14"></option>
+              <option value="30" data-i18n="every30"></option>
             </select>
           </div>
         </div>
 
         <div class="form-2col">
           <div>
-            <label for="bufferRate">เผื่อสูญเสีย (%)</label>
+            <label for="bufferRate" id="lblBuffer"></label>
             <input type="number" id="bufferRate" min="0" max="80" step="5" value="15" />
           </div>
           <div>
-            <label for="startDate">วันที่เริ่มเพาะ</label>
+            <label for="startDate" id="lblStartDate"></label>
             <input type="date" id="startDate" />
           </div>
         </div>
 
-        <button type="button" class="btn-primary" onclick="calculatePlan()">คำนวณแผนการปลูก</button>
-        <button type="button" class="btn-secondary" onclick="addCurrentToSaved()">+ บันทึกลงรายการแปลงของฉัน</button>
+        <div>
+          <label for="expectedYieldKg" id="lblExpectedYield"></label>
+          <input type="number" id="expectedYieldKg" min="0" step="0.1" value="0" />
+          <span class="hint" id="expectedYieldHint"></span>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnCalc" onclick="calculatePlan()"></button>
+        <button type="button" class="btn-secondary" id="btnSavePlot" onclick="addCurrentToSaved()"></button>
       </div>
 
       <div class="card">
         <h2 class="card-title">
-          <span>2. ผลลัพธ์พื้นที่ & จำนวนต้น</span>
+          <span id="secResultTitle"></span>
           <span class="badge-chip" id="resultCropTitle">-</span>
         </h2>
+
+        <button type="button" class="area-green-btn" id="areaGreenBtn" onclick="cycleAreaDisplay()">
+          <div>
+            <div class="area-label" id="areaBtnLabel"></div>
+            <div class="area-main" id="areaBtnMain">-</div>
+          </div>
+          <div class="area-sub" id="areaBtnSub">-</div>
+        </button>
+
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-label">ปลูกต่อรุ่น</div>
+            <div class="stat-label" id="lblPlantsPerBatch"></div>
             <div class="stat-value" id="statPlantsPerBatch">-</div>
             <div class="stat-sub" id="statBatchFreq">-</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">ผลผลิตต่อรอบ</div>
+            <div class="stat-label" id="lblYieldPerHarvest"></div>
             <div class="stat-value" id="statYieldPerHarvest">-</div>
-            <div class="stat-sub">กิโลกรัม</div>
+            <div class="stat-sub" id="unitKg1"></div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">ต้นสูงสุดในแปลง</div>
+            <div class="stat-label" id="lblMaxPlants"></div>
             <div class="stat-value" id="statMaxPlants">-</div>
-            <div class="stat-sub">ต้น</div>
+            <div class="stat-sub" id="unitPlants"></div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">พื้นที่แปลงที่ต้องใช้</div>
-            <div class="stat-value" id="statAreaSqm">-</div>
-            <div class="stat-sub" id="statAreaMulti">ตร.ม.</div>
+            <div class="stat-label" id="lblExpectedYieldStat"></div>
+            <div class="stat-value" id="statExpectedYield">-</div>
+            <div class="stat-sub" id="unitKg2"></div>
           </div>
         </div>
 
-        <button type="button" class="btn-outline" onclick="downloadICS()">📅 ดาวน์โหลดปฏิทินภาษาไทย (.ics)</button>
+        <button type="button" class="btn-outline" id="btnDownloadIcs" onclick="downloadICS()"></button>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>รุ่นที่</th>
-                <th>วันเริ่มเพาะ</th>
-                <th>วันปลูก</th>
-                <th>วันเก็บผลผลิต</th>
-                <th>จำนวน (ต้น)</th>
+                <th id="thBatch"></th>
+                <th id="thSow"></th>
+                <th id="thPlant"></th>
+                <th id="thHarvest"></th>
+                <th id="thCount"></th>
               </tr>
             </thead>
             <tbody id="scheduleBody"></tbody>
@@ -808,71 +898,69 @@
 
       <div class="card">
         <h2 class="card-title">
-          <span>3. รายการแปลงของฉัน (รวมพื้นที่)</span>
-          <button type="button" class="btn-danger-soft" onclick="clearAllSavedPlans()">ล้างทั้งหมด</button>
+          <span id="secSavedTitle"></span>
+          <button type="button" class="btn-danger-soft" id="btnClearSaved" onclick="clearAllSavedPlans()"></button>
         </h2>
         <div id="savedListContainer"></div>
         <div id="totalGardenSummary"></div>
       </div>
     </section>
 
-    <!-- TAB 3: SHOP (ร้านค้า) -->
+    <!-- TAB 3: SHOP -->
     <section id="tab-shop" class="tab-view">
       <div class="section-head">
-        <h3>ร้านค้าเกษตร & สินค้าแปรรูป</h3>
+        <h3 id="shopHeading"></h3>
       </div>
       <div class="product-grid" id="productGrid"></div>
     </section>
 
-    <!-- TAB 4: KNOWLEDGE (ความรู้) -->
+    <!-- TAB 4: KNOWLEDGE -->
     <section id="tab-knowledge" class="tab-view">
       <div class="section-head">
-        <h3>คลังความรู้การเกษตร</h3>
+        <h3 id="knowledgeHeading"></h3>
       </div>
       <div class="article-card">
         <div class="article-icon">🥬</div>
         <div>
-          <h4>การนับวันเก็บผลผลิตกะหล่ำปลีให้แม่นยำ</h4>
-          <p>เริ่มเพาะเมล็ดในถาดเพาะประมาณ 21 วัน เมื่อกล้าแข็งแรงจึงย้ายลงแปลง (วันปลูก) และนับจากวันปลูกไปอีก 65 วันจึงจะตัดเก็บผลผลิตได้</p>
+          <h4 id="art1Title"></h4>
+          <p id="art1Desc"></p>
         </div>
       </div>
       <div class="article-card">
         <div class="article-icon">📏</div>
         <div>
-          <h4>วิธีแปลงหน่วยพื้นที่แปลงเกษตร</h4>
-          <p>1 ไร่ เท่ากับ 1,600 ตารางเมตร (4 งาน) และ 1 เอเคอร์ เท่ากับประมาณ 4,046.86 ตารางเมตร (~2.53 ไร่) ช่วยให้กะขนาดพื้นที่ง่ายทั้งงานไทยและสากล</p>
+          <h4 id="art2Title"></h4>
+          <p id="art2Desc"></p>
         </div>
       </div>
       <div class="article-card">
         <div class="article-icon">🔄</div>
         <div>
-          <h4>หลักการปลูกหมุนเวียนตามปริมาณใช้จริง</h4>
-          <p>แทนที่จะปลูกทั้งหมดในครั้งเดียวจนกินหรือขายไม่ทัน ให้แบ่งปลูกเป็นรุ่นย่อยตามความถี่เก็บเกี่ยว (ทุก 7, 14 หรือ 30 วัน) เพื่อมีผลผลิตสม่ำเสมอตลอดปี</p>
+          <h4 id="art3Title"></h4>
+          <p id="art3Desc"></p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: ACCOUNT (บัญชีสมาชิก) -->
+    <!-- TAB 5: ACCOUNT -->
     <section id="tab-account" class="tab-view">
       <div class="card" id="authLoggedOutBox">
-        <h2 class="card-title">สมัครสมาชิก / เข้าสู่ระบบ</h2>
-        <p style="font-size:0.8rem; color:var(--muted); margin-top:0;">
-          บัญชีเวอร์ชันนี้บันทึกข้อมูลเบื้องต้นไว้ในเครื่องของคุณ เพื่อให้พร้อมต่อยอดเชื่อมฐานข้อมูลกลาง (Firebase / Supabase) ในอนาคต
-        </p>
-        <label for="authName">ชื่อ-นามสกุล หรือ ชื่อสวน/ฟาร์ม</label>
-        <input type="text" id="authName" placeholder="เช่น สวนลุงสมชาย" />
-        <label for="authEmail">อีเมล</label>
+        <h2 class="card-title" id="authTitle"></h2>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0;" id="authNote"></p>
+        <label for="authName" id="lblAuthName"></label>
+        <input type="text" id="authName" />
+        <label for="authEmail" id="lblAuthEmail"></label>
         <input type="email" id="authEmail" placeholder="name@example.com" />
-        <label for="authPassword">รหัสผ่าน</label>
-        <input type="password" id="authPassword" placeholder="อย่างน้อย 6 ตัวอักษร" />
-        <button type="button" class="btn-primary" onclick="registerOrLogin()">เข้าสู่ระบบ / สมัครสมาชิก</button>
+        <label for="authPassword" id="lblAuthPass"></label>
+        <input type="password" id="authPassword" placeholder="••••••" />
+        <button type="button" class="btn-primary" id="btnAuthSubmit" onclick="registerOrLogin()"></button>
       </div>
 
       <div class="card" id="authLoggedInBox" style="display:none;">
-        <h2 class="card-title">ข้อมูลบัญชีสมาชิก</h2>
-        <p style="margin:4px 0;"><strong>ชื่อสวน/ผู้ใช้:</strong> <span id="profileName">-</span></p>
-        <p style="margin:4px 0 14px;"><strong>อีเมล:</strong> <span id="profileEmail">-</span></p>
-        <button type="button" class="btn-danger-soft" style="width:100%; padding:10px;" onclick="logoutUser()">ออกจากระบบ</button>
+        <h2 class="card-title" id="profileTitle"></h2>
+        <p style="margin:4px 0;"><strong id="lblProfileName"></strong> <span id="profileName">-</span></p>
+        <p style="margin:4px 0 14px;"><strong id="lblProfileEmail"></strong> <span id="profileEmail">-</span></p>
+        <button type="button" class="btn-danger-soft" style="width:100%; padding:10px;" id="btnLogout" onclick="logoutUser()"></button>
       </div>
     </section>
 
@@ -880,23 +968,23 @@
     <nav class="bottom-nav" aria-label="Bottom navigation">
       <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">
         <span class="nav-icon">🏠</span>
-        <span>หน้าหลัก</span>
+        <span id="navHome"></span>
       </button>
       <button type="button" class="nav-btn" data-tab="plots" onclick="switchTab('plots')">
         <span class="nav-icon">🌱</span>
-        <span>แปลงของฉัน</span>
+        <span id="navPlots"></span>
       </button>
       <button type="button" class="nav-btn" data-tab="shop" onclick="switchTab('shop')">
         <span class="nav-icon">🛍️</span>
-        <span>ร้านค้า</span>
+        <span id="navShop"></span>
       </button>
       <button type="button" class="nav-btn" data-tab="knowledge" onclick="switchTab('knowledge')">
         <span class="nav-icon">📖</span>
-        <span>ความรู้</span>
+        <span id="navKnowledge"></span>
       </button>
       <button type="button" class="nav-btn" data-tab="account" onclick="switchTab('account')">
         <span class="nav-icon">👤</span>
-        <span>บัญชี</span>
+        <span id="navAccount"></span>
       </button>
     </nav>
   </div>
@@ -904,6 +992,203 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
+    const I18N = {
+      th: {
+        welcome: "ยินดีต้อนรับ",
+        guest: "ผู้ใช้งานทั่วไป",
+        noNotif: "ยังไม่มีการแจ้งเตือนใหม่",
+        heroTop: "รับคำแนะนำสำหรับแปลงของคุณ ช่วยวางแผนวันเพาะ วันปลูก วันเก็บผลผลิต และคำนวณพื้นที่แปลงแม่นยำ",
+        heroHeadline: "วางแผนการทำเกษตรสำหรับแปลงของคุณ ฟรี",
+        heroCta: "+ เพิ่มแปลงเพาะปลูก",
+        toolsHeading: "เครื่องมือ",
+        toolPlan: "วางแผนปลูก<br>หมุนเวียน",
+        toolArea: "วัดพื้นที่เกษตร<br>(ตร.ม./ไร่/เอเคอร์)",
+        toolShop: "สินค้าเกษตร<br>& แปรรูป",
+        toolIcs: "ดาวน์โหลด<br>ปฏิทิน (.ics)",
+        toolKnowledge: "คลังความรู้<br>การปลูก",
+        toolNursery: "โรงเพาะกล้า<br>(Nursery)",
+        badgeNew: "ใหม่",
+        badgeSoon: "เร็วๆ นี้",
+        featuredHeading: "แนะนำสำหรับเกษตรกร",
+        viewAll: "ดูทั้งหมด >",
+        promoTitle: "ตลาดเกษตร & สินค้าแปรรูป FarmerPlan",
+        promoDesc: "คัดสรรเมล็ดพันธุ์ ปัจจัยการผลิต และผัก/สมุนไพรแปรรูปพร้อมส่ง",
+        homeTipTitle: 'เทคนิคนับวันเก็บผลผลิตจาก "วันปลูก"',
+        homeTipDesc: "เช่น กะหล่ำปลี เพาะกล้า 21 วัน ย้ายลงแปลงแล้วนับไปอีก 65 วันเก็บตัดได้พอดี",
+        secCalcTitle: "1. คำนวณแผนการปลูก",
+        singleHarvest: "เก็บเกี่ยวครั้งเดียว",
+        continuousHarvest: "เก็บเกี่ยวต่อเนื่อง",
+        lblCrop: "เลือกชนิดพืช",
+        lblAnnualDemand: "ใช้จริงต่อปี (กก./ปี)",
+        lblInterval: "เก็บเกี่ยวทุก (วัน)",
+        every7: "ทุก 7 วัน",
+        every14: "ทุก 14 วัน",
+        every30: "ทุก 30 วัน",
+        lblBuffer: "เผื่อสูญเสีย (%)",
+        lblStartDate: "วันที่เริ่มเพาะ",
+        lblExpectedYield: "น้ำหนักคาดว่าจะได้รับ (กก.)",
+        expectedYieldHint: "คำนวณอัตโนมัติจากจำนวนต้นและผลผลิตต่อต้น (แก้ไขเองได้เพื่อปรับแผน)",
+        btnCalc: "คำนวณแผนการปลูก",
+        btnSavePlot: "+ บันทึกลงรายการแปลงของฉัน",
+        secResultTitle: "2. ผลลัพธ์พื้นที่ & ผลผลิต",
+        areaBtnLabel: "พื้นที่แปลงจากการคำนวณ (แตะเพื่อสลับหน่วย)",
+        lblPlantsPerBatch: "ปลูกต่อรุ่น",
+        everyDays: "ทุก {n} วัน",
+        lblYieldPerHarvest: "ผลผลิตต่อรอบ",
+        lblMaxPlants: "ต้นสูงสุดในแปลง",
+        lblExpectedYieldStat: "น้ำหนักคาดว่าจะได้รับ",
+        unitKg: "กิโลกรัม",
+        unitPlants: "ต้น",
+        btnDownloadIcs: "📅 ดาวน์โหลดปฏิทิน (.ics)",
+        thBatch: "รุ่นที่",
+        thSow: "วันเริ่มเพาะ",
+        thPlant: "วันปลูก",
+        thHarvest: "วันเก็บผลผลิต",
+        thCount: "จำนวน (ต้น)",
+        secSavedTitle: "3. รายการแปลงของฉัน (รวมพื้นที่)",
+        btnClearSaved: "ล้างทั้งหมด",
+        noSaved: "ยังไม่มีรายการแปลงที่บันทึกไว้",
+        totalSummary: "รวมทั้งหมด {plants} ต้น • น้ำหนักคาดว่าจะได้รับ {kg} กก. • {area}",
+        delBtn: "ลบ",
+        shopHeading: "ร้านค้าเกษตร & สินค้าแปรรูป",
+        orderBtn: "สั่งซื้อ / สอบถาม",
+        orderToast: "สนใจสั่งซื้อ: ทักแชทเพจ FarmerPlan ได้เลยครับ",
+        knowledgeHeading: "คลังความรู้การเกษตร",
+        art1Title: "การนับวันเก็บผลผลิตกะหล่ำปลีให้แม่นยำ",
+        art1Desc: "เริ่มเพาะเมล็ดในถาดเพาะประมาณ 21 วัน เมื่อกล้าแข็งแรงจึงย้ายลงแปลง (วันปลูก) และนับจากวันปลูกไปอีก 65 วันจึงจะตัดเก็บผลผลิตได้",
+        art2Title: "วิธีแปลงหน่วยพื้นที่แปลงเกษตร",
+        art2Desc: "1 ไร่ = 1,600 ตร.ม. (4 งาน) และ 1 เอเคอร์ ≈ 4,046.86 ตร.ม. (~2.53 ไร่)",
+        art3Title: "หลักการปลูกหมุนเวียนตามปริมาณใช้จริง",
+        art3Desc: "แบ่งปลูกเป็นรุ่นย่อยตามความถี่เก็บเกี่ยว เพื่อให้มีผลผลิตสม่ำเสมอตลอดปี",
+        authTitle: "สมัครสมาชิก / เข้าสู่ระบบ",
+        authNote: "บันทึกข้อมูลเบื้องต้นไว้ในเครื่อง พร้อมต่อยอดเชื่อมฐานข้อมูลกลางในอนาคต",
+        lblAuthName: "ชื่อ-นามสกุล หรือ ชื่อสวน/ฟาร์ม",
+        authNamePh: "เช่น สวนลุงสมชาย",
+        lblAuthEmail: "อีเมล",
+        lblAuthPass: "รหัสผ่าน",
+        btnAuthSubmit: "เข้าสู่ระบบ / สมัครสมาชิก",
+        needEmail: "กรุณากรอกอีเมล",
+        loginSuccess: "เข้าสู่ระบบเรียบร้อยแล้ว",
+        logoutSuccess: "ออกจากระบบแล้ว",
+        profileTitle: "ข้อมูลบัญชีสมาชิก",
+        lblProfileName: "ชื่อสวน/ผู้ใช้:",
+        lblProfileEmail: "อีเมล:",
+        btnLogout: "ออกจากระบบ",
+        navHome: "หน้าหลัก",
+        navPlots: "แปลงของฉัน",
+        navShop: "ร้านค้า",
+        navKnowledge: "ความรู้",
+        navAccount: "บัญชี",
+        nurserySoon: "ระบบโรงเพาะกล้า (เว็บแยก) กำลังพัฒนาเร็วๆ นี้",
+        icsDownloaded: "ดาวน์โหลดปฏิทิน (.ics) แล้ว",
+        savedToast: "บันทึกลงแปลงของฉันแล้ว",
+        cropMeta: "เพาะกล้า ~{nursery} วัน • หลังปลูก {field} วัน • ~{yield} กก./ต้น",
+        sqmUnit: "ตร.ม.",
+        raiUnit: "ไร่",
+        acreUnit: "เอเคอร์",
+        batchPrefix: "รุ่น",
+        icsSummary: "เริ่มเพาะ {crop} รุ่น {n} ({plants} ต้น, ~{kg} กก.)",
+        icsDesc: "วันเริ่มเพาะ: {sow} | วันปลูก: {plant} | วันเก็บผลผลิต: {harvest} | น้ำหนักคาดว่าจะได้รับ: {kg} กก."
+      },
+      en: {
+        welcome: "Welcome",
+        guest: "Guest User",
+        noNotif: "No new notifications",
+        heroTop: "Get guidance for your plots: plan sowing, transplanting, harvest dates, and plot area accurately.",
+        heroHeadline: "Plan farming for your plots for free",
+        heroCta: "+ Add Plot Plan",
+        toolsHeading: "Tools",
+        toolPlan: "Succession<br>Planner",
+        toolArea: "Plot Area<br>(m²/Rai/Acre)",
+        toolShop: "Agri Shop<br>& Processed",
+        toolIcs: "Download<br>Calendar (.ics)",
+        toolKnowledge: "Farming<br>Knowledge",
+        toolNursery: "Plant Nursery<br>(Soon)",
+        badgeNew: "NEW",
+        badgeSoon: "SOON",
+        featuredHeading: "Recommended for Growers",
+        viewAll: "View all >",
+        promoTitle: "FarmerPlan Agri Shop & Processed Goods",
+        promoDesc: "Curated seeds, farm supplies, and dried vegetables/herbs ready to ship.",
+        homeTipTitle: 'Counting harvest days from "Transplant Date"',
+        homeTipDesc: "For example, cabbage: ~21 days in nursery, then 65 days after transplanting to harvest.",
+        secCalcTitle: "1. Crop Plan Calculator",
+        singleHarvest: "Single Harvest",
+        continuousHarvest: "Continuous Harvest",
+        lblCrop: "Select Crop",
+        lblAnnualDemand: "Annual Demand (kg/yr)",
+        lblInterval: "Harvest Every (days)",
+        every7: "Every 7 days",
+        every14: "Every 14 days",
+        every30: "Every 30 days",
+        lblBuffer: "Loss Buffer (%)",
+        lblStartDate: "Sowing Start Date",
+        lblExpectedYield: "Expected Yield Weight (kg)",
+        expectedYieldHint: "Auto-calculated from plant count and yield/plant (editable to adjust plan)",
+        btnCalc: "Calculate Plan",
+        btnSavePlot: "+ Save to My Plots",
+        secResultTitle: "2. Area & Yield Results",
+        areaBtnLabel: "Calculated Plot Area (tap to switch unit)",
+        lblPlantsPerBatch: "Plants / Batch",
+        everyDays: "Every {n} days",
+        lblYieldPerHarvest: "Yield / Harvest",
+        lblMaxPlants: "Max Plants in Plot",
+        lblExpectedYieldStat: "Expected Yield Weight",
+        unitKg: "kg",
+        unitPlants: "plants",
+        btnDownloadIcs: "📅 Download Calendar (.ics)",
+        thBatch: "Batch",
+        thSow: "Sow Date",
+        thPlant: "Plant Date",
+        thHarvest: "Harvest Date",
+        thCount: "Plants",
+        secSavedTitle: "3. My Plots (Total Area)",
+        btnClearSaved: "Clear All",
+        noSaved: "No saved plots yet.",
+        totalSummary: "Total {plants} plants • Expected yield {kg} kg • {area}",
+        delBtn: "Delete",
+        shopHeading: "Agri Shop & Processed Goods",
+        orderBtn: "Order / Inquire",
+        orderToast: "To order, message the FarmerPlan Facebook Page.",
+        knowledgeHeading: "Farming Knowledge Base",
+        art1Title: "Accurate Cabbage Harvest Timing",
+        art1Desc: "Sow in trays for ~21 days, transplant to the plot, then count ~65 days after transplanting to harvest.",
+        art2Title: "Converting Farm Area Units",
+        art2Desc: "1 Rai = 1,600 m² (4 Ngan) and 1 Acre ≈ 4,046.86 m² (~2.53 Rai).",
+        art3Title: "Succession Planting Basics",
+        art3Desc: "Stagger batches by harvest interval so you have steady supply all year.",
+        authTitle: "Sign Up / Sign In",
+        authNote: "Saved locally for now; ready for cloud sync in a future update.",
+        lblAuthName: "Full Name or Farm Name",
+        authNamePh: "e.g. Green Valley Farm",
+        lblAuthEmail: "Email",
+        lblAuthPass: "Password",
+        btnAuthSubmit: "Sign In / Sign Up",
+        needEmail: "Please enter an email address",
+        loginSuccess: "Signed in successfully",
+        logoutSuccess: "Signed out",
+        profileTitle: "Member Account",
+        lblProfileName: "Farm / User:",
+        lblProfileEmail: "Email:",
+        btnLogout: "Sign Out",
+        navHome: "Home",
+        navPlots: "My Plots",
+        navShop: "Shop",
+        navKnowledge: "Learn",
+        navAccount: "Account",
+        nurserySoon: "Separate Nursery web app is coming soon",
+        icsDownloaded: "Calendar (.ics) downloaded",
+        savedToast: "Saved to My Plots",
+        cropMeta: "Nursery ~{nursery}d • Field {field}d • ~{yield} kg/plant",
+        sqmUnit: "m²",
+        raiUnit: "Rai",
+        acreUnit: "Acre",
+        batchPrefix: "Batch",
+        icsSummary: "Sow {crop} Batch {n} ({plants} plants, ~{kg} kg)",
+        icsDesc: "Sow: {sow} | Plant: {plant} | Harvest: {harvest} | Expected yield: {kg} kg"
+      }
+    };
+
     const CROPS = [
       { id: "cabbage", name: { th: "กะหล่ำปลี", en: "Cabbage" }, type: "single", nurseryDays: 21, fieldDays: 65, window: 14, yieldKg: 1.20, spacingCm: 45 },
       { id: "green_oak", name: { th: "ผักสลัดกรีนโอ๊ค", en: "Green Oak Lettuce" }, type: "single", nurseryDays: 14, fieldDays: 30, window: 7, yieldKg: 0.15, spacingCm: 25 },
@@ -916,10 +1201,10 @@
     ];
 
     const PRODUCTS = [
-      { cat: "เมล็ดพันธุ์", name: "เมล็ดพันธุ์กะหล่ำปลี (ซอง)", price: "45 บาท", icon: "🥬" },
-      { cat: "ปัจจัยการผลิต", name: "ถาดเพาะกล้า 104 หลุม", price: "35 บาท", icon: "🪴" },
-      { cat: "สินค้าแปรรูป", name: "พริกขี้หนูอบแห้ง / ป่น", price: "89 บาท", icon: "🌶️" },
-      { cat: "สินค้าแปรรูป", name: "กะเพราอบแห้งพร้อมปรุง", price: "65 บาท", icon: "🌿" }
+      { cat: { th: "เมล็ดพันธุ์", en: "Seeds" }, name: { th: "เมล็ดพันธุ์กะหล่ำปลี (ซอง)", en: "Cabbage Seeds (Packet)" }, price: { th: "45 บาท", en: "45 THB" }, icon: "🥬" },
+      { cat: { th: "ปัจจัยการผลิต", en: "Supplies" }, name: { th: "ถาดเพาะกล้า 104 หลุม", en: "104-Cell Seedling Tray" }, price: { th: "35 บาท", en: "35 THB" }, icon: "🪴" },
+      { cat: { th: "สินค้าแปรรูป", en: "Processed" }, name: { th: "พริกขี้หนูอบแห้ง / ป่น", en: "Dried / Ground Chili" }, price: { th: "89 บาท", en: "89 THB" }, icon: "🌶️" },
+      { cat: { th: "สินค้าแปรรูป", en: "Processed" }, name: { th: "กะเพราอบแห้งพร้อมปรุง", en: "Dried Holy Basil" }, price: { th: "65 บาท", en: "65 THB" }, icon: "🌿" }
     ];
 
     const MONTHS_SHORT = {
@@ -929,10 +1214,22 @@
 
     const SQM_PER_RAI = 1600;
     const SQM_PER_ACRE = 4046.8564224;
+    const AREA_MODES = ["all", "sqm", "rai", "acre"];
+
     let currentLang = "th";
+    let areaModeIdx = 0;
     let savedPlans = [];
     let latestPlan = null;
+    let manualExpectedYield = null;
     let toastTimer = null;
+
+    function t(key, vars = {}) {
+      let str = (I18N[currentLang] && I18N[currentLang][key]) || I18N.th[key] || key;
+      Object.keys(vars).forEach(k => {
+        str = str.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
+      });
+      return str;
+    }
 
     function showToast(msg) {
       const box = document.getElementById("toastBox");
@@ -950,13 +1247,113 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function applyLanguageUI() {
+      document.documentElement.lang = currentLang;
+      document.getElementById("langThBtn").classList.toggle("active", currentLang === "th");
+      document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
+
+      const mapText = {
+        headerWelcome: "welcome",
+        notifBtnTitle: "noNotif",
+        heroTopText: "heroTop",
+        heroHeadline: "heroHeadline",
+        heroCtaBtn: "heroCta",
+        toolsHeading: "toolsHeading",
+        badgeNew: "badgeNew",
+        badgeSoon: "badgeSoon",
+        featuredHeading: "featuredHeading",
+        viewAllBtn: "viewAll",
+        promoTitle: "promoTitle",
+        promoDesc: "promoDesc",
+        homeTipTitle: "homeTipTitle",
+        homeTipDesc: "homeTipDesc",
+        secCalcTitle: "secCalcTitle",
+        lblCrop: "lblCrop",
+        lblAnnualDemand: "lblAnnualDemand",
+        lblInterval: "lblInterval",
+        lblBuffer: "lblBuffer",
+        lblStartDate: "lblStartDate",
+        lblExpectedYield: "lblExpectedYield",
+        expectedYieldHint: "expectedYieldHint",
+        btnCalc: "btnCalc",
+        btnSavePlot: "btnSavePlot",
+        secResultTitle: "secResultTitle",
+        areaBtnLabel: "areaBtnLabel",
+        lblPlantsPerBatch: "lblPlantsPerBatch",
+        lblYieldPerHarvest: "lblYieldPerHarvest",
+        lblMaxPlants: "lblMaxPlants",
+        lblExpectedYieldStat: "lblExpectedYieldStat",
+        unitKg1: "unitKg",
+        unitKg2: "unitKg",
+        unitPlants: "unitPlants",
+        btnDownloadIcs: "btnDownloadIcs",
+        thBatch: "thBatch",
+        thSow: "thSow",
+        thPlant: "thPlant",
+        thHarvest: "thHarvest",
+        thCount: "thCount",
+        secSavedTitle: "secSavedTitle",
+        btnClearSaved: "btnClearSaved",
+        shopHeading: "shopHeading",
+        knowledgeHeading: "knowledgeHeading",
+        art1Title: "art1Title",
+        art1Desc: "art1Desc",
+        art2Title: "art2Title",
+        art2Desc: "art2Desc",
+        art3Title: "art3Title",
+        art3Desc: "art3Desc",
+        authTitle: "authTitle",
+        authNote: "authNote",
+        lblAuthName: "lblAuthName",
+        lblAuthEmail: "lblAuthEmail",
+        lblAuthPass: "lblAuthPass",
+        btnAuthSubmit: "btnAuthSubmit",
+        profileTitle: "profileTitle",
+        lblProfileName: "lblProfileName",
+        lblProfileEmail: "lblProfileEmail",
+        btnLogout: "btnLogout",
+        navHome: "navHome",
+        navPlots: "navPlots",
+        navShop: "navShop",
+        navKnowledge: "navKnowledge",
+        navAccount: "navAccount"
+      };
+
+      Object.entries(mapText).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t(key);
+      });
+
+      const mapHtml = {
+        toolPlan: "toolPlan",
+        toolArea: "toolArea",
+        toolShop: "toolShop",
+        toolIcs: "toolIcs",
+        toolKnowledge: "toolKnowledge",
+        toolNursery: "toolNursery"
+      };
+      Object.entries(mapHtml).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = t(key);
+      });
+
+      document.querySelectorAll("#harvestInterval option").forEach(opt => {
+        const k = opt.getAttribute("data-i18n");
+        if (k) opt.textContent = t(k);
+      });
+
+      document.getElementById("authName").placeholder = t("authNamePh");
+      document.getElementById("notifBtn").title = t("noNotif");
+    }
+
     function setLanguage(lang) {
       currentLang = lang;
-      document.getElementById("langThBtn").classList.toggle("active", lang === "th");
-      document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
-      document.getElementById("headerWelcome").textContent = lang === "th" ? "ยินดีต้อนรับ" : "Welcome";
+      applyLanguageUI();
       populateCropOptions(document.getElementById("cropSelect").value);
-      calculatePlan();
+      calculatePlan(false);
+      renderSaved();
+      renderProducts();
+      updateAuthUI();
     }
 
     function getTodayISO() {
@@ -985,7 +1382,37 @@
     function formatAreas(sqm) {
       const rai = (sqm / SQM_PER_RAI).toFixed(4).replace(/\.?0+$/, "") || "0";
       const acre = (sqm / SQM_PER_ACRE).toFixed(4).replace(/\.?0+$/, "") || "0";
-      return { sqmStr: sqm.toFixed(2), rai, acre, inline: `${sqm.toFixed(2)} ตร.ม. | ${rai} ไร่ | ${acre} เอเคอร์` };
+      return {
+        sqmStr: sqm.toFixed(2),
+        rai,
+        acre,
+        inline: `${sqm.toFixed(2)} ${t("sqmUnit")} • ${rai} ${t("raiUnit")} • ${acre} ${t("acreUnit")}`
+      };
+    }
+
+    function cycleAreaDisplay() {
+      areaModeIdx = (areaModeIdx + 1) % AREA_MODES.length;
+      if (latestPlan) updateAreaButton(latestPlan.sqm);
+    }
+
+    function updateAreaButton(sqm) {
+      const a = formatAreas(sqm);
+      const mode = AREA_MODES[areaModeIdx];
+      const mainEl = document.getElementById("areaBtnMain");
+      const subEl = document.getElementById("areaBtnSub");
+      if (mode === "sqm") {
+        mainEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
+        subEl.textContent = `${a.rai} ${t("raiUnit")} / ${a.acre} ${t("acreUnit")}`;
+      } else if (mode === "rai") {
+        mainEl.textContent = `${a.rai} ${t("raiUnit")}`;
+        subEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
+      } else if (mode === "acre") {
+        mainEl.textContent = `${a.acre} ${t("acreUnit")}`;
+        subEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
+      } else {
+        mainEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
+        subEl.textContent = `${a.rai} ${t("raiUnit")} • ${a.acre} ${t("acreUnit")}`;
+      }
     }
 
     function populateCropOptions(selectedId) {
@@ -1000,15 +1427,20 @@
       sel.value = selectedId || "cabbage";
     }
 
-    function calculatePlan() {
+    function calculatePlan(syncManualInput = true) {
       const crop = CROPS.find(c => c.id === document.getElementById("cropSelect").value) || CROPS[0];
       const demand = Math.max(0.1, Number(document.getElementById("annualDemand").value) || 26);
       const interval = Math.max(1, Number(document.getElementById("harvestInterval").value) || 7);
-      const buffer = 1 + Math.max(0, Number(document.getElementById("bufferRate").value) || 0) / 100;
+      const bufferPct = Math.max(0, Number(document.getElementById("bufferRate").value) || 0);
+      const buffer = 1 + bufferPct / 100;
       const startDate = document.getElementById("startDate").value || getTodayISO();
 
-      document.getElementById("cropTypeBadge").textContent = crop.type === "continuous" ? "เก็บเกี่ยวต่อเนื่อง" : "เก็บเกี่ยวครั้งเดียว";
-      document.getElementById("cropMetaHint").textContent = `เพาะกล้า ~${crop.nurseryDays} วัน • หลังปลูก ${crop.fieldDays} วันเก็บผลผลิต • ~${crop.yieldKg} กก./ต้น`;
+      document.getElementById("cropTypeBadge").textContent = crop.type === "continuous" ? t("continuousHarvest") : t("singleHarvest");
+      document.getElementById("cropMetaHint").textContent = t("cropMeta", {
+        nursery: crop.nurseryDays,
+        field: crop.fieldDays,
+        yield: crop.yieldKg
+      });
 
       const yieldPerHarvest = demand / (365 / interval);
       let plantsPerBatch = 1, sowingInterval = interval, maxPlants = 1;
@@ -1022,16 +1454,26 @@
         maxPlants = plantsPerBatch * 2;
       }
 
+      const autoExpectedKg = Number((maxPlants * crop.yieldKg * (1 - bufferPct / 100)).toFixed(2));
+      const expectedYieldInput = document.getElementById("expectedYieldKg");
+      let expectedYieldKg = autoExpectedKg;
+
+      if (manualExpectedYield !== null && !syncManualInput) {
+        expectedYieldKg = manualExpectedYield;
+      } else {
+        expectedYieldInput.value = autoExpectedKg;
+        manualExpectedYield = null;
+      }
+
       const sqm = Number((maxPlants * Math.pow(crop.spacingCm / 100, 2)).toFixed(2));
-      const area = formatAreas(sqm);
+      updateAreaButton(sqm);
 
       document.getElementById("resultCropTitle").textContent = crop.name[currentLang];
       document.getElementById("statPlantsPerBatch").textContent = plantsPerBatch;
-      document.getElementById("statBatchFreq").textContent = `ทุก ${sowingInterval} วัน`;
+      document.getElementById("statBatchFreq").textContent = t("everyDays", { n: sowingInterval });
       document.getElementById("statYieldPerHarvest").textContent = yieldPerHarvest.toFixed(2);
       document.getElementById("statMaxPlants").textContent = maxPlants;
-      document.getElementById("statAreaSqm").textContent = area.sqmStr;
-      document.getElementById("statAreaMulti").textContent = `${area.rai} ไร่ • ${area.acre} เอเคอร์`;
+      document.getElementById("statExpectedYield").textContent = Number(expectedYieldKg || 0).toFixed(2);
 
       const tbody = document.getElementById("scheduleBody");
       tbody.innerHTML = "";
@@ -1041,11 +1483,22 @@
         const sowDate = addDays(startDate, offset);
         const plantDate = addDays(startDate, offset + crop.nurseryDays);
         const harvestDate = addDays(startDate, offset + crop.nurseryDays + crop.fieldDays);
-        rows.push({ batchNo: i + 1, sowDate, plantDate, harvestDate, plants: plantsPerBatch, targetKg: yieldPerHarvest.toFixed(2) });
-        tbody.innerHTML += `<tr><td><strong>รุ่น ${i+1}</strong></td><td>${formatDateDisplay(sowDate)}</td><td>${formatDateDisplay(plantDate)}</td><td>${formatDateDisplay(harvestDate)}</td><td>${plantsPerBatch}</td></tr>`;
+        const batchKg = (plantsPerBatch * crop.yieldKg * (1 - bufferPct / 100)).toFixed(2);
+        rows.push({ batchNo: i + 1, sowDate, plantDate, harvestDate, plants: plantsPerBatch, batchKg });
+        tbody.innerHTML += `<tr><td><strong>${t("batchPrefix")} ${i+1}</strong></td><td>${formatDateDisplay(sowDate)}</td><td>${formatDateDisplay(plantDate)}</td><td>${formatDateDisplay(harvestDate)}</td><td>${plantsPerBatch}</td></tr>`;
       }
 
-      latestPlan = { cropId: crop.id, cropName: crop.name[currentLang], demand, sowingInterval, maxPlants, sqm, rows, startDate };
+      latestPlan = {
+        cropId: crop.id,
+        cropName: crop.name[currentLang],
+        demand,
+        sowingInterval,
+        maxPlants,
+        expectedYieldKg: Number(expectedYieldKg || 0),
+        sqm,
+        rows,
+        startDate
+      };
     }
 
     function escapeICSText(str) {
@@ -1065,12 +1518,12 @@
           `DTSTAMP:${dtStamp}`,
           `DTSTART;VALUE=DATE:${startStr}`,
           `DTEND;VALUE=DATE:${endStr}`,
-          `SUMMARY:${escapeICSText(`เริ่มเพาะ ${latestPlan.cropName} รุ่น ${row.batchNo} (${row.plants} ต้น)`)}`,
-          `DESCRIPTION:${escapeICSText(`วันเริ่มเพาะ: ${formatDateDisplay(row.sowDate)} | วันปลูก: ${formatDateDisplay(row.plantDate)} | วันเก็บผลผลิต: ${formatDateDisplay(row.harvestDate)}`)}`,
+          `SUMMARY:${escapeICSText(t("icsSummary", { crop: latestPlan.cropName, n: row.batchNo, plants: row.plants, kg: row.batchKg }))}`,
+          `DESCRIPTION:${escapeICSText(t("icsDesc", { sow: formatDateDisplay(row.sowDate), plant: formatDateDisplay(row.plantDate), harvest: formatDateDisplay(row.harvestDate), kg: row.batchKg }))}`,
           "END:VEVENT"
         ].join("\r\n");
       });
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FarmerPlan//TH", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR"].join("\r\n");
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FarmerPlan//EN", "CALSCALE:GREGORIAN", ...events, "END:VCALENDAR"].join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1078,7 +1531,7 @@
       a.download = `farmerplan-${latestPlan.cropId}-${formatDateICS(now)}.ics`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("ดาวน์โหลดปฏิทิน (.ics) แล้ว");
+      showToast(t("icsDownloaded"));
     }
 
     function addCurrentToSaved() {
@@ -1086,7 +1539,7 @@
       savedPlans.push({ ...latestPlan, id: String(Date.now()) });
       localStorage.setItem("fp_saved", JSON.stringify(savedPlans));
       renderSaved();
-      showToast("บันทึกลงแปลงของฉันแล้ว");
+      showToast(t("savedToast"));
     }
 
     function removeSaved(id) {
@@ -1105,17 +1558,21 @@
       const box = document.getElementById("savedListContainer");
       const sum = document.getElementById("totalGardenSummary");
       if (!savedPlans.length) {
-        box.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">ยังไม่มีรายการแปลงที่บันทึกไว้</div>`;
+        box.innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">${t("noSaved")}</div>`;
         sum.innerHTML = "";
         return;
       }
-      let totalPlants = 0, totalSqm = 0;
+      let totalPlants = 0, totalSqm = 0, totalKg = 0;
       box.innerHTML = savedPlans.map(p => {
+        const cropObj = CROPS.find(c => c.id === p.cropId);
+        const displayCropName = cropObj ? cropObj.name[currentLang] : p.cropName;
+        const pKg = Number(p.expectedYieldKg || 0);
         totalPlants += p.maxPlants;
         totalSqm += p.sqm;
-        return `<div class="saved-item"><div><strong>${p.cropName}</strong><div style="font-size:0.75rem; color:var(--muted);">${p.maxPlants} ต้น • ${formatAreas(p.sqm).inline}</div></div><button class="btn-danger-soft" onclick="removeSaved('${p.id}')">ลบ</button></div>`;
+        totalKg += pKg;
+        return `<div class="saved-item"><div><strong>${displayCropName}</strong><div style="font-size:0.75rem; color:var(--muted);">${p.maxPlants} ${t("unitPlants")} • ${pKg.toFixed(2)} ${t("unitKg")} • ${formatAreas(p.sqm).inline}</div></div><button class="btn-danger-soft" onclick="removeSaved('${p.id}')">${t("delBtn")}</button></div>`;
       }).join("");
-      sum.innerHTML = `<div class="total-box">รวมทั้งหมด ${totalPlants} ต้น • ${formatAreas(totalSqm).inline}</div>`;
+      sum.innerHTML = `<div class="total-box">${t("totalSummary", { plants: totalPlants, kg: totalKg.toFixed(2), area: formatAreas(totalSqm).inline })}</div>`;
     }
 
     function renderProducts() {
@@ -1123,28 +1580,28 @@
         <div class="product-card">
           <div>
             <div class="product-img">${p.icon}</div>
-            <div class="product-cat">${p.cat}</div>
-            <div class="product-name">${p.name}</div>
-            <div class="product-price">${p.price}</div>
+            <div class="product-cat">${p.cat[currentLang]}</div>
+            <div class="product-name">${p.name[currentLang]}</div>
+            <div class="product-price">${p.price[currentLang]}</div>
           </div>
-          <button type="button" class="btn-outline" onclick="showToast('สนใจสั่งซื้อ: ทักแชทเพจ FarmerPlan ได้เลยครับ')">สั่งซื้อ / สอบถาม</button>
+          <button type="button" class="btn-outline" onclick="showToast(t('orderToast'))">${t("orderBtn")}</button>
         </div>
       `).join("");
     }
 
     function registerOrLogin() {
-      const name = document.getElementById("authName").value.trim() || "สมาชิก FarmerPlan";
+      const name = document.getElementById("authName").value.trim() || "FarmerPlan Member";
       const email = document.getElementById("authEmail").value.trim();
-      if (!email) { showToast("กรุณากรอกอีเมล"); return; }
+      if (!email) { showToast(t("needEmail")); return; }
       localStorage.setItem("fp_user", JSON.stringify({ name, email }));
       updateAuthUI();
-      showToast("เข้าสู่ระบบเรียบร้อยแล้ว");
+      showToast(t("loginSuccess"));
     }
 
     function logoutUser() {
       localStorage.removeItem("fp_user");
       updateAuthUI();
-      showToast("ออกจากระบบแล้ว");
+      showToast(t("logoutSuccess"));
     }
 
     function updateAuthUI() {
@@ -1152,7 +1609,7 @@
       const user = raw ? JSON.parse(raw) : null;
       document.getElementById("authLoggedOutBox").style.display = user ? "none" : "block";
       document.getElementById("authLoggedInBox").style.display = user ? "block" : "none";
-      document.getElementById("userGreetingName").textContent = user ? user.name : "ผู้ใช้งานทั่วไป";
+      document.getElementById("userGreetingName").textContent = user ? user.name : t("guest");
       if (user) {
         document.getElementById("profileName").textContent = user.name;
         document.getElementById("profileEmail").textContent = user.email;
@@ -1162,15 +1619,21 @@
     // Init
     document.getElementById("startDate").value = getTodayISO();
     try { savedPlans = JSON.parse(localStorage.getItem("fp_saved") || "[]"); } catch(e) {}
+    applyLanguageUI();
     populateCropOptions("cabbage");
-    calculatePlan();
+    calculatePlan(true);
     renderSaved();
     renderProducts();
     updateAuthUI();
 
     ["cropSelect", "annualDemand", "harvestInterval", "bufferRate", "startDate"].forEach(id => {
-      document.getElementById(id).addEventListener("change", calculatePlan);
-      document.getElementById(id).addEventListener("input", calculatePlan);
+      document.getElementById(id).addEventListener("change", () => calculatePlan(true));
+      document.getElementById(id).addEventListener("input", () => calculatePlan(true));
+    });
+
+    document.getElementById("expectedYieldKg").addEventListener("input", (e) => {
+      manualExpectedYield = Math.max(0, Number(e.target.value) || 0);
+      calculatePlan(false);
     });
   </script>
 </body>
