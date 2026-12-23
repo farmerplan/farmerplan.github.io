@@ -442,7 +442,7 @@
       color: var(--text);
     }
 
-    select, input[type="number"], input[type="text"], input[type="date"], input[type="email"], input[type="password"] {
+    select, input[type="number"], input[type="text"], input[type="date"], input[type="email"], input[type="password"], textarea {
       width: 100%;
       padding: 10px 12px;
       font-size: 0.95rem;
@@ -452,9 +452,10 @@
       color: var(--text);
       outline: none;
       margin-bottom: 10px;
+      font-family: inherit;
     }
 
-    select:focus, input:focus {
+    select:focus, input:focus, textarea:focus {
       border-color: var(--primary);
     }
 
@@ -690,6 +691,107 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       margin-top: 10px;
+    }
+
+    /* Separate Feedback View */
+    .feedback-etiquette-banner {
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .feedback-etiquette-banner strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .feedback-etiquette-banner span {
+      font-size: 0.78rem;
+      color: #2f4f38;
+    }
+
+    .feedback-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .feedback-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .feedback-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-text {
+      margin: 6px 0 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .feedback-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .like-heart-btn {
+      border: 1.5px solid #fecdd3;
+      background: #fff1f2;
+      color: #be123c;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .like-heart-btn.liked {
+      background: #ffe4e6;
+      border-color: #fb7185;
+      color: #9f1239;
     }
 
     /* Stats */
@@ -1017,7 +1119,7 @@
         display: block !important;
         padding: 0;
       }
-      #tab-home, #tab-plots, #tab-shop, #tab-knowledge, #tab-account {
+      #tab-home, #tab-plots, #tab-shop, #tab-knowledge, #tab-account, #tab-feedback {
         display: none !important;
       }
       #tab-measure {
@@ -1059,6 +1161,7 @@
           <button type="button" class="lang-btn active" id="langThBtn" onclick="setLanguage('th')">TH</button>
           <button type="button" class="lang-btn" id="langEnBtn" onclick="setLanguage('en')">EN</button>
         </div>
+        <button type="button" class="icon-btn" id="feedbackHeaderBtn" title="ความคิดเห็น" onclick="switchTab('feedback')">💬</button>
         <button type="button" class="icon-btn" id="notifBtn" title="แจ้งเตือน" onclick="showToast(t('noNotif'))">🔔</button>
       </div>
     </header>
@@ -1112,10 +1215,9 @@
           <div class="tool-icon">📚</div>
           <div class="tool-label" id="toolKnowledge"></div>
         </div>
-        <div class="tool-item" onclick="showToast(t('nurserySoon'))">
-          <span class="tool-badge" id="badgeSoon"></span>
-          <div class="tool-icon">🏡</div>
-          <div class="tool-label" id="toolNursery"></div>
+        <div class="tool-item" onclick="switchTab('feedback')">
+          <div class="tool-icon">💬</div>
+          <div class="tool-label" id="toolFeedback"></div>
         </div>
       </div>
 
@@ -1333,6 +1435,82 @@
         <p style="margin:4px 0 14px;"><strong id="lblProfileEmail"></strong> <span id="profileEmail">-</span></p>
         <button type="button" class="btn-danger-soft" style="width:100%; padding:10px;" id="btnLogout" onclick="logoutUser()"></button>
       </div>
+
+      <div class="card">
+        <h2 class="card-title" id="accountFeedbackCardTitle"></h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin:0 0 10px;" id="accountFeedbackCardDesc"></p>
+        <button type="button" class="btn-secondary" style="margin-top:0;" id="btnOpenFeedback" onclick="switchTab('feedback')"></button>
+      </div>
+    </section>
+
+    <!-- SEPARATE FEEDBACK / FEATURE REQUEST VIEW -->
+    <section id="tab-feedback" class="tab-view">
+      <div class="measure-screen">
+        <div class="measure-topbar">
+          <button type="button" class="measure-back-btn" onclick="switchTab('home')">← <span id="fbBackLabel"></span></button>
+          <strong style="font-size:0.95rem;" id="fbTopTitle"></strong>
+          <div class="lang-pill">
+            <button type="button" class="lang-btn active" id="fLangThBtn" onclick="setLanguage('th')">TH</button>
+            <button type="button" class="lang-btn" id="fLangEnBtn" onclick="setLanguage('en')">EN</button>
+          </div>
+        </div>
+
+        <div class="feedback-etiquette-banner">
+          <!-- Custom SVG Sprout + Heart Badge -->
+          <svg width="46" height="46" viewBox="0 0 48 48" aria-label="Polite feedback icon" style="flex-shrink:0;">
+            <circle cx="24" cy="24" r="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5" />
+            <path d="M24 34 V21" stroke="#166534" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M24 23 C18 22 15 17 16 13 C21 13 24 17 24 23 Z" fill="#16a34a" />
+            <path d="M24 22 C30 21 33 16 32 12 C27 12 24 16 24 22 Z" fill="#22c55e" />
+            <circle cx="34" cy="15" r="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.2" />
+            <path d="M34 18.2 C31.5 16.5 30.8 14.6 32.1 13.7 C32.9 13.2 33.7 13.6 34 14.2 C34.3 13.6 35.1 13.2 35.9 13.7 C37.2 14.6 36.5 16.5 34 18.2 Z" fill="#e11d48" />
+          </svg>
+          <div>
+            <strong id="fbPoliteTitle"></strong>
+            <span id="fbPoliteDesc"></span>
+          </div>
+        </div>
+
+        <div class="feedback-summary-grid">
+          <div class="stat-box">
+            <div class="stat-label" id="fbTotalLabel"></div>
+            <div class="stat-value" id="fbTotalCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label" id="fbLikesLabel"></div>
+            <div class="stat-value" id="fbLikesCount">0</div>
+          </div>
+        </div>
+
+        <div class="hybrid-panel">
+          <input type="text" id="hpFeedback" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="fbAuthor" id="lblFbAuthor"></label>
+          <input type="text" id="fbAuthor" />
+
+          <label for="fbCategory" id="lblFbCategory"></label>
+          <select id="fbCategory">
+            <option value="feature" data-i18n="fbCatFeature"></option>
+            <option value="crop" data-i18n="fbCatCrop"></option>
+            <option value="shop" data-i18n="fbCatShop"></option>
+            <option value="ui" data-i18n="fbCatUi"></option>
+          </select>
+
+          <label for="fbMessage" id="lblFbMessage"></label>
+          <textarea id="fbMessage" rows="3"></textarea>
+
+          <button type="button" class="btn-primary" id="btnSubmitFeedback" onclick="submitFeedback()"></button>
+        </div>
+
+        <div class="section-head" style="margin-top:8px;">
+          <h3 id="fbListHeading"></h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip-btn active" id="sortRecentBtn" onclick="setFeedbackSort('recent')"></button>
+            <button type="button" class="chip-btn" id="sortPopularBtn" onclick="setFeedbackSort('popular')"></button>
+          </div>
+        </div>
+
+        <div id="feedbackList"></div>
+      </div>
     </section>
 
     <!-- HYBRID AREA MEASUREMENT VIEW (Fresh White Theme) -->
@@ -1348,20 +1526,16 @@
         </div>
 
         <div class="measure-hero-card">
-          <!-- Custom SVG Survey Illustration (0-cost, distinct from reference) -->
           <svg width="148" height="92" viewBox="0 0 148 92" aria-label="Plot survey illustration">
             <path d="M10 78 Q46 44 82 72 T140 62 L140 88 L10 88 Z" fill="#dcfce7" />
             <path d="M22 78 Q62 56 102 74 L102 88 L22 88 Z" fill="#bbf7d0" />
             <line x1="42" y1="30" x2="108" y2="38" stroke="#166534" stroke-width="2.5" stroke-dasharray="4 3" />
-            <!-- Left surveyor -->
             <circle cx="40" cy="24" r="6" fill="#14532d" />
             <path d="M33 34 h14 l-2 24 h-10 z" fill="#16a34a" />
             <line x1="40" y1="30" x2="40" y2="78" stroke="#0f766e" stroke-width="2.5" />
-            <!-- Right surveyor -->
             <circle cx="110" cy="30" r="6" fill="#14532d" />
             <path d="M103 40 h14 l-2 24 h-10 z" fill="#15803d" />
             <line x1="110" y1="38" x2="110" y2="78" stroke="#0f766e" stroke-width="2.5" />
-            <!-- Flag marker -->
             <line x1="26" y1="54" x2="26" y2="78" stroke="#166534" stroke-width="2.5" />
             <polygon points="26,54 42,59 26,64" fill="#22c55e" />
           </svg>
@@ -1503,9 +1677,8 @@
         toolShop: "สินค้าเกษตร<br>& แปรรูป",
         toolIcs: "ดาวน์โหลด<br>ปฏิทิน (.ics)",
         toolKnowledge: "คลังความรู้<br>การปลูก",
-        toolNursery: "โรงเพาะกล้า<br>(Nursery)",
+        toolFeedback: "ความคิดเห็น<br>& ข้อเสนอแนะ",
         badgeNew: "ใหม่",
-        badgeSoon: "เร็วๆ นี้",
         featuredHeading: "แนะนำสำหรับเกษตรกร",
         viewAll: "ดูทั้งหมด >",
         promoTitle: "ตลาดเกษตร & สินค้าแปรรูป FarmerPlan",
@@ -1580,12 +1753,14 @@
         lblProfileName: "ชื่อสวน/ผู้ใช้:",
         lblProfileEmail: "อีเมล:",
         btnLogout: "ออกจากระบบ",
+        accountFeedbackCardTitle: "กล่องความคิดเห็นและคำขอฟีเจอร์",
+        accountFeedbackCardDesc: "แยกหน้าต่างหากเพื่อดูภาพรวมว่าผู้ใช้อยากได้อะไรเพิ่มและกดหัวใจโหวต",
+        btnOpenFeedback: "เปิดหน้าความคิดเห็น",
         navHome: "หน้าหลัก",
         navPlots: "แปลงของฉัน",
         navShop: "ร้านค้า",
         navKnowledge: "ความรู้",
         navAccount: "บัญชี",
-        nurserySoon: "ระบบโรงเพาะกล้า (เว็บแยก) กำลังพัฒนาเร็วๆ นี้",
         icsDownloaded: "ดาวน์โหลดปฏิทิน (.ics) แล้ว",
         savedToast: "บันทึกลงแปลงของฉันแล้ว",
         cropMeta: "เพาะกล้า ~{nursery} วัน • หลังปลูก {field} วัน • ~{yield} กก./ต้น",
@@ -1595,7 +1770,7 @@
         batchPrefix: "รุ่น",
         icsSummary: "เริ่มเพาะ {crop} รุ่น {n} ({plants} ต้น, ~{kg} กก.)",
         icsDesc: "วันเริ่มเพาะ: {sow} | วันปลูก: {plant} | วันเก็บผลผลิต: {harvest} | น้ำหนักคาดว่าจะได้รับ: {kg} กก.",
-        /* Measure View (9 customization items) */
+        /* Measure View */
         measureBackLabel: "กลับ",
         measureTopTitle: "วัดพื้นที่เพาะปลูก",
         measureHeroTitle: "วัดพื้นที่เพาะปลูกของคุณ",
@@ -1628,7 +1803,30 @@
         compareShort: "เทียบกับแผน {crop} ({req} ไร่): ขาดอีก {diff} ไร่",
         measureSavedToast: "บันทึกการวัดพื้นที่ในเครื่องแล้ว",
         appliedToPlanToast: "ส่งพื้นที่ {rai} ไร่ไปคำนวณแผนปลูกแล้ว",
-        exportedJsonToast: "ดาวน์โหลดไฟล์สำรองในเครื่องแล้ว"
+        exportedJsonToast: "ดาวน์โหลดไฟล์สำรองในเครื่องแล้ว",
+        /* Feedback View */
+        fbBackLabel: "กลับ",
+        fbTopTitle: "ความคิดเห็น & ข้อเสนอแนะ",
+        fbPoliteTitle: "โปรดใช้ความสุภาพในการแสดงความคิดเห็น",
+        fbPoliteDesc: "ร่วมเสนอฟีเจอร์ พืชที่อยากให้เพิ่ม หรือสิ่งที่อยากให้ปรับปรุงใน FarmerPlan",
+        fbTotalLabel: "ข้อเสนอแนะทั้งหมด",
+        fbLikesLabel: "หัวใจรวม",
+        lblFbAuthor: "ชื่อผู้แสดงความคิดเห็น (ไม่บังคับ)",
+        fbAuthorPh: "เช่น เกษตรกรมือใหม่",
+        lblFbCategory: "หมวดข้อเสนอแนะ",
+        fbCatFeature: "ขอฟีเจอร์เพิ่ม",
+        fbCatCrop: "ขอเพิ่มชนิดพืช",
+        fbCatShop: "ร้านค้า / ฝากขาย",
+        fbCatUi: "หน้าตา / การใช้งาน",
+        lblFbMessage: "รายละเอียดความคิดเห็น",
+        fbMessagePh: "พิมพ์สิ่งที่อยากให้เพิ่มหรือปรับปรุง...",
+        btnSubmitFeedback: "ส่งความคิดเห็น",
+        fbListHeading: "ภาพรวมข้อเสนอแนะ",
+        sortRecent: "ล่าสุด",
+        sortPopular: "ยอดนิยม",
+        fbNeedMsg: "กรุณาพิมพ์ความคิดเห็นก่อนส่ง",
+        fbSubmittedToast: "ส่งความคิดเห็นเรียบร้อยแล้ว",
+        fbEmpty: "ยังไม่มีความคิดเห็นในเครื่องนี้ เริ่มต้นเสนอไอเดียแรกได้เลย"
       },
       en: {
         welcome: "Welcome",
@@ -1646,9 +1844,8 @@
         toolShop: "Agri Shop<br>& Processed",
         toolIcs: "Download<br>Calendar (.ics)",
         toolKnowledge: "Farming<br>Knowledge",
-        toolNursery: "Plant Nursery<br>(Soon)",
+        toolFeedback: "Feedback<br>& Ideas",
         badgeNew: "NEW",
-        badgeSoon: "SOON",
         featuredHeading: "Recommended for Growers",
         viewAll: "View all >",
         promoTitle: "FarmerPlan Agri Shop & Processed Goods",
@@ -1723,12 +1920,14 @@
         lblProfileName: "Farm / User:",
         lblProfileEmail: "Email:",
         btnLogout: "Sign Out",
+        accountFeedbackCardTitle: "Feedback & Feature Requests",
+        accountFeedbackCardDesc: "Dedicated view to see requested features and upvote with hearts.",
+        btnOpenFeedback: "Open Feedback Board",
         navHome: "Home",
         navPlots: "My Plots",
         navShop: "Shop",
         navKnowledge: "Learn",
         navAccount: "Account",
-        nurserySoon: "Separate Nursery web app is coming soon",
         icsDownloaded: "Calendar (.ics) downloaded",
         savedToast: "Saved to My Plots",
         cropMeta: "Nursery ~{nursery}d • Field {field}d • ~{yield} kg/plant",
@@ -1771,7 +1970,30 @@
         compareShort: "Vs {crop} plan ({req} Rai): Short by {diff} Rai",
         measureSavedToast: "Measurement saved on your device",
         appliedToPlanToast: "Applied {rai} Rai to crop planner",
-        exportedJsonToast: "Local backup file downloaded"
+        exportedJsonToast: "Local backup file downloaded",
+        /* Feedback View */
+        fbBackLabel: "Back",
+        fbTopTitle: "Feedback & Suggestions",
+        fbPoliteTitle: "Please be polite when leaving feedback",
+        fbPoliteDesc: "Suggest features, crops to add, or improvements for FarmerPlan.",
+        fbTotalLabel: "Total Ideas",
+        fbLikesLabel: "Total Hearts",
+        lblFbAuthor: "Your Name (Optional)",
+        fbAuthorPh: "e.g. Home Grower",
+        lblFbCategory: "Category",
+        fbCatFeature: "Feature Request",
+        fbCatCrop: "New Crop",
+        fbCatShop: "Shop / Listing",
+        fbCatUi: "UI / Usability",
+        lblFbMessage: "Your Feedback",
+        fbMessagePh: "Write what you would like to add or improve...",
+        btnSubmitFeedback: "Submit Feedback",
+        fbListHeading: "Community Overview",
+        sortRecent: "Recent",
+        sortPopular: "Top Hearts",
+        fbNeedMsg: "Please enter a comment before submitting",
+        fbSubmittedToast: "Feedback submitted",
+        fbEmpty: "No feedback yet. Share the first idea!"
       }
     };
 
@@ -1839,8 +2061,11 @@
 
     let currentLang = "th";
     let shopCategory = "all";
+    let feedbackSort = "recent";
     let savedPlans = [];
     let savedMeasurements = [];
+    let feedbackItems = [];
+    let likedFeedbackIds = [];
     let gpsPoints = [];
     let measureMode = "manual";
     let hybridPanelOpen = true;
@@ -1908,16 +2133,22 @@
         syncMeasureSelect();
         updateMeasureCompareBanner();
         previewManualArea();
+      } else if (tabName === "feedback") {
+        renderFeedback();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function applyLanguageUI() {
       document.documentElement.lang = currentLang;
-      document.getElementById("langThBtn").classList.toggle("active", currentLang === "th");
-      document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
-      document.getElementById("mLangThBtn").classList.toggle("active", currentLang === "th");
-      document.getElementById("mLangEnBtn").classList.toggle("active", currentLang === "en");
+      ["langThBtn", "mLangThBtn", "fLangThBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", currentLang === "th");
+      });
+      ["langEnBtn", "mLangEnBtn", "fLangEnBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", currentLang === "en");
+      });
 
       const mapText = {
         headerWelcome: "welcome",
@@ -1928,7 +2159,6 @@
         heroCtaBtn: "heroCta",
         toolsHeading: "toolsHeading",
         badgeNew: "badgeNew",
-        badgeSoon: "badgeSoon",
         featuredHeading: "featuredHeading",
         viewAllBtn: "viewAll",
         promoTitle: "promoTitle",
@@ -1984,6 +2214,9 @@
         lblProfileName: "lblProfileName",
         lblProfileEmail: "lblProfileEmail",
         btnLogout: "btnLogout",
+        accountFeedbackCardTitle: "accountFeedbackCardTitle",
+        accountFeedbackCardDesc: "accountFeedbackCardDesc",
+        btnOpenFeedback: "btnOpenFeedback",
         navHome: "navHome",
         navPlots: "navPlots",
         navShop: "navShop",
@@ -2006,7 +2239,20 @@
         btnSaveMeasurement: "btnSaveMeasurement",
         savedMeasureHeading: "savedMeasureHeading",
         btnExportJson: "btnExportJson",
-        btnPrintMeasure: "btnPrintMeasure"
+        btnPrintMeasure: "btnPrintMeasure",
+        fbBackLabel: "fbBackLabel",
+        fbTopTitle: "fbTopTitle",
+        fbPoliteTitle: "fbPoliteTitle",
+        fbPoliteDesc: "fbPoliteDesc",
+        fbTotalLabel: "fbTotalLabel",
+        fbLikesLabel: "fbLikesLabel",
+        lblFbAuthor: "lblFbAuthor",
+        lblFbCategory: "lblFbCategory",
+        lblFbMessage: "lblFbMessage",
+        btnSubmitFeedback: "btnSubmitFeedback",
+        fbListHeading: "fbListHeading",
+        sortRecentBtn: "sortRecent",
+        sortPopularBtn: "sortPopular"
       };
 
       Object.entries(mapText).forEach(([id, key]) => {
@@ -2020,7 +2266,7 @@
         toolShop: "toolShop",
         toolIcs: "toolIcs",
         toolKnowledge: "toolKnowledge",
-        toolNursery: "toolNursery"
+        toolFeedback: "toolFeedback"
       };
       Object.entries(mapHtml).forEach(([id, key]) => {
         const el = document.getElementById(id);
@@ -2034,13 +2280,15 @@
         btn.classList.toggle("active", c === shopCategory);
       });
 
-      document.querySelectorAll("#harvestInterval option").forEach(opt => {
+      document.querySelectorAll("#harvestInterval option, #fbCategory option").forEach(opt => {
         const k = opt.getAttribute("data-i18n");
         if (k) opt.textContent = t(k);
       });
 
       document.getElementById("authName").placeholder = t("authNamePh");
       document.getElementById("measurePlotName").placeholder = t("measureNamePh");
+      document.getElementById("fbAuthor").placeholder = t("fbAuthorPh");
+      document.getElementById("fbMessage").placeholder = t("fbMessagePh");
       document.getElementById("notifBtn").title = t("noNotif");
       updateLiveClock();
     }
@@ -2057,6 +2305,7 @@
       updateMeasureCompareBanner();
       renderMeasurements();
       previewManualArea();
+      renderFeedback();
     }
 
     function setShopCategory(cat) {
@@ -2425,7 +2674,6 @@
       const crop = CROPS.find(c => c.id === document.getElementById("cropSelect").value) || CROPS[0];
       const spacingSqm = Math.pow(crop.spacingCm / 100, 2);
       const maxPlants = Math.max(1, Math.floor(sqm / spacingSqm));
-      const interval = getSelectedIntervalDays();
       const bufferPct = Math.max(0, Number(document.getElementById("bufferRate").value) || 0);
       const estYield = Number((maxPlants * crop.yieldKg * (1 - bufferPct / 100)).toFixed(2));
       document.getElementById("annualDemand").value = formatDec2(estYield);
@@ -2469,6 +2717,123 @@
               <button class="btn-outline" onclick="applyMeasurementToPlan(${m.sqm})">${t("applyToPlanBtn")}</button>
               <button class="btn-outline" onclick="window.print()">${t("btnPrintMeasure")}</button>
               <button class="btn-outline" onclick="exportMeasurementsJson()">${t("btnExportJson")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* Separate Feedback Logic */
+    function setFeedbackSort(mode) {
+      feedbackSort = mode;
+      document.getElementById("sortRecentBtn").classList.toggle("active", mode === "recent");
+      document.getElementById("sortPopularBtn").classList.toggle("active", mode === "popular");
+      renderFeedback();
+    }
+
+    function submitFeedback() {
+      if (document.getElementById("hpFeedback").value.trim() !== "") {
+        showToast(t("botBlocked"));
+        return;
+      }
+      const msg = document.getElementById("fbMessage").value.trim();
+      if (!msg) {
+        showToast(t("fbNeedMsg"));
+        return;
+      }
+      const rawUser = localStorage.getItem("fp_user");
+      const user = rawUser ? JSON.parse(rawUser) : null;
+      const author = document.getElementById("fbAuthor").value.trim() || (user ? user.name : t("guest"));
+      const category = document.getElementById("fbCategory").value;
+      const item = {
+        id: "fb_" + Date.now(),
+        author,
+        category,
+        message: msg,
+        likes: 0,
+        createdAt: Date.now(),
+        dateISO: getTodayISO()
+      };
+      feedbackItems.unshift(item);
+      localStorage.setItem("fp_feedback", JSON.stringify(feedbackItems));
+      document.getElementById("fbMessage").value = "";
+      renderFeedback();
+      showToast(t("fbSubmittedToast"));
+    }
+
+    function toggleFeedbackLike(id) {
+      const idx = feedbackItems.findIndex(f => f.id === id);
+      if (idx === -1) return;
+      const alreadyLiked = likedFeedbackIds.includes(id);
+      if (alreadyLiked) {
+        likedFeedbackIds = likedFeedbackIds.filter(x => x !== id);
+        feedbackItems[idx].likes = Math.max(0, (feedbackItems[idx].likes || 0) - 1);
+      } else {
+        likedFeedbackIds.push(id);
+        feedbackItems[idx].likes = (feedbackItems[idx].likes || 0) + 1;
+      }
+      localStorage.setItem("fp_feedback", JSON.stringify(feedbackItems));
+      localStorage.setItem("fp_feedback_likes", JSON.stringify(likedFeedbackIds));
+      renderFeedback();
+    }
+
+    function getCategoryLabel(cat) {
+      const map = {
+        feature: "fbCatFeature",
+        crop: "fbCatCrop",
+        shop: "fbCatShop",
+        ui: "fbCatUi"
+      };
+      return t(map[cat] || "fbCatFeature");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderFeedback() {
+      const totalLikes = feedbackItems.reduce((sum, item) => sum + (Number(item.likes) || 0), 0);
+      document.getElementById("fbTotalCount").textContent = String(feedbackItems.length);
+      document.getElementById("fbLikesCount").textContent = String(totalLikes);
+
+      const listEl = document.getElementById("feedbackList");
+      if (!feedbackItems.length) {
+        listEl.innerHTML = `<div class="saved-measure-empty"><div class="empty-badge-icon">💬</div><div>${t("fbEmpty")}</div></div>`;
+        return;
+      }
+
+      const sorted = [...feedbackItems].sort((a, b) => {
+        if (feedbackSort === "popular") {
+          return (b.likes || 0) - (a.likes || 0) || b.createdAt - a.createdAt;
+        }
+        return b.createdAt - a.createdAt;
+      });
+
+      listEl.innerHTML = sorted.map(item => {
+        const liked = likedFeedbackIds.includes(item.id);
+        const initial = escapeHtml((item.author || "F").trim().charAt(0).toUpperCase());
+        return `
+          <div class="feedback-card">
+            <div class="feedback-header">
+              <div class="feedback-author-wrap">
+                <div class="feedback-avatar">${initial}</div>
+                <div>
+                  <strong style="font-size:0.88rem;">${escapeHtml(item.author)}</strong>
+                  <div style="font-size:0.72rem; color:var(--muted);">${item.dateISO}</div>
+                </div>
+              </div>
+              <span class="badge-chip">${escapeHtml(getCategoryLabel(item.category))}</span>
+            </div>
+            <div class="feedback-text">${escapeHtml(item.message)}</div>
+            <div class="feedback-footer">
+              <button type="button" class="like-heart-btn ${liked ? "liked" : ""}" onclick="toggleFeedbackLike('${item.id}')">
+                <span>${liked ? "❤️" : "🤍"}</span>
+                <span>${Number(item.likes || 0)}</span>
+              </button>
             </div>
           </div>
         `;
@@ -2526,6 +2891,8 @@
     document.getElementById("startDate").value = getTodayISO();
     try { savedPlans = JSON.parse(localStorage.getItem("fp_saved") || "[]"); } catch(e) {}
     try { savedMeasurements = JSON.parse(localStorage.getItem("fp_measurements") || "[]"); } catch(e) {}
+    try { feedbackItems = JSON.parse(localStorage.getItem("fp_feedback") || "[]"); } catch(e) {}
+    try { likedFeedbackIds = JSON.parse(localStorage.getItem("fp_feedback_likes") || "[]"); } catch(e) {}
     applyLanguageUI();
     populateCropOptions("cabbage");
     calculatePlan(true);
@@ -2536,6 +2903,7 @@
     renderMeasurements();
     updateMeasureCompareBanner();
     previewManualArea();
+    renderFeedback();
     updateLiveClock();
     setInterval(updateLiveClock, 1000);
     initVisitorCounter();
