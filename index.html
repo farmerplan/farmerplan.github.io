@@ -522,6 +522,176 @@
       cursor: pointer;
     }
 
+    /* Fresh White Area Measurement Module */
+    .measure-screen {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow);
+    }
+
+    .measure-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .measure-back-btn {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .measure-hero-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .measure-hero-card h2 {
+      margin: 10px 0 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .measure-hero-card p {
+      margin: 0 0 16px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .measure-cta-btn {
+      width: 100%;
+      background: #f3f4f6;
+      color: #111827;
+      border: 1.5px solid #166534;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .measure-cta-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .hybrid-panel {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .compare-banner {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .gps-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .gps-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .saved-measure-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .saved-measure-empty {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #4b5563;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .empty-badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffedd5;
+      color: #ea580c;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .measure-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
     /* Stats */
     .stats-grid {
       display: grid;
@@ -827,6 +997,37 @@
     .toast.show {
       opacity: 1;
     }
+
+    @media print {
+      body {
+        background: #ffffff;
+        user-select: auto;
+      }
+      .top-header, .live-status-bar, .bottom-nav, .toast, .security-note,
+      .measure-topbar, .measure-hero-card, .hybrid-panel, .measure-actions-row, .btn-danger-soft {
+        display: none !important;
+      }
+      .app-shell {
+        box-shadow: none;
+        max-width: 100%;
+        background: #ffffff;
+        padding-bottom: 0;
+      }
+      .tab-view {
+        display: block !important;
+        padding: 0;
+      }
+      #tab-home, #tab-plots, #tab-shop, #tab-knowledge, #tab-account {
+        display: none !important;
+      }
+      #tab-measure {
+        display: block !important;
+      }
+      .saved-measure-card {
+        break-inside: avoid;
+        border: 1px solid #cbd5e1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -894,7 +1095,7 @@
           <div class="tool-icon">🌾</div>
           <div class="tool-label" id="toolPlan"></div>
         </div>
-        <div class="tool-item" onclick="switchTab('plots'); document.getElementById('areaGreenBtn').scrollIntoView({behavior:'smooth'});">
+        <div class="tool-item" onclick="switchTab('measure')">
           <div class="tool-icon">📐</div>
           <div class="tool-label" id="toolArea"></div>
         </div>
@@ -1000,7 +1201,7 @@
           <span class="badge-chip" id="resultCropTitle">-</span>
         </h2>
 
-        <button type="button" class="area-green-btn" id="areaGreenBtn" onclick="cycleAreaDisplay()">
+        <button type="button" class="area-green-btn" id="areaGreenBtn" onclick="switchTab('measure')">
           <div>
             <div class="area-label" id="areaBtnLabel"></div>
             <div class="area-main" id="areaBtnMain">-</div>
@@ -1134,6 +1335,103 @@
       </div>
     </section>
 
+    <!-- HYBRID AREA MEASUREMENT VIEW (Fresh White Theme) -->
+    <section id="tab-measure" class="tab-view">
+      <div class="measure-screen">
+        <div class="measure-topbar">
+          <button type="button" class="measure-back-btn" onclick="switchTab('home')">← <span id="measureBackLabel"></span></button>
+          <strong style="font-size:0.95rem;" id="measureTopTitle"></strong>
+          <div class="lang-pill">
+            <button type="button" class="lang-btn active" id="mLangThBtn" onclick="setLanguage('th')">TH</button>
+            <button type="button" class="lang-btn" id="mLangEnBtn" onclick="setLanguage('en')">EN</button>
+          </div>
+        </div>
+
+        <div class="measure-hero-card">
+          <!-- Custom SVG Survey Illustration (0-cost, distinct from reference) -->
+          <svg width="148" height="92" viewBox="0 0 148 92" aria-label="Plot survey illustration">
+            <path d="M10 78 Q46 44 82 72 T140 62 L140 88 L10 88 Z" fill="#dcfce7" />
+            <path d="M22 78 Q62 56 102 74 L102 88 L22 88 Z" fill="#bbf7d0" />
+            <line x1="42" y1="30" x2="108" y2="38" stroke="#166534" stroke-width="2.5" stroke-dasharray="4 3" />
+            <!-- Left surveyor -->
+            <circle cx="40" cy="24" r="6" fill="#14532d" />
+            <path d="M33 34 h14 l-2 24 h-10 z" fill="#16a34a" />
+            <line x1="40" y1="30" x2="40" y2="78" stroke="#0f766e" stroke-width="2.5" />
+            <!-- Right surveyor -->
+            <circle cx="110" cy="30" r="6" fill="#14532d" />
+            <path d="M103 40 h14 l-2 24 h-10 z" fill="#15803d" />
+            <line x1="110" y1="38" x2="110" y2="78" stroke="#0f766e" stroke-width="2.5" />
+            <!-- Flag marker -->
+            <line x1="26" y1="54" x2="26" y2="78" stroke="#166534" stroke-width="2.5" />
+            <polygon points="26,54 42,59 26,64" fill="#22c55e" />
+          </svg>
+
+          <h2 id="measureHeroTitle"></h2>
+          <p id="measureHeroSub"></p>
+
+          <label for="measurePlotSelect" class="hp-field" style="position:static; opacity:1; text-align:left;"></label>
+          <select id="measurePlotSelect" onchange="updateMeasureCompareBanner()">
+            <option value="" id="measureSelectPlaceholder"></option>
+          </select>
+
+          <button type="button" class="measure-cta-btn active" id="btnToggleMapPanel" onclick="toggleHybridPanel()">
+            <span>🧭</span>
+            <span id="btnMapMyAreaText"></span>
+          </button>
+        </div>
+
+        <div class="compare-banner" id="measureCompareBanner">-</div>
+
+        <div class="hybrid-panel" id="hybridPanel">
+          <div class="mode-switch-row">
+            <button type="button" class="mode-btn active" id="modeManualBtn" onclick="setMeasureMode('manual')"></button>
+            <button type="button" class="mode-btn" id="modeGpsBtn" onclick="setMeasureMode('gps')"></button>
+          </div>
+
+          <label for="measurePlotName" id="lblMeasureName"></label>
+          <input type="text" id="measurePlotName" />
+
+          <div id="manualMeasureFields">
+            <div class="form-2col">
+              <div>
+                <label for="rectWidthM" id="lblRectWidth"></label>
+                <input type="number" id="rectWidthM" min="0.1" step="0.1" value="40" oninput="previewManualArea()" />
+              </div>
+              <div>
+                <label for="rectLengthM" id="lblRectLength"></label>
+                <input type="number" id="rectLengthM" min="0.1" step="0.1" value="40" oninput="previewManualArea()" />
+              </div>
+            </div>
+          </div>
+
+          <div id="gpsMeasureFields" style="display:none;">
+            <div class="gps-box">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--primary);" id="gpsStatusText">-</div>
+              <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;" id="gpsPointsList">-</div>
+              <div class="gps-actions">
+                <button type="button" class="btn-outline" id="btnAddGpsPoint" onclick="addGpsPoint()"></button>
+                <button type="button" class="btn-outline" id="btnUndoGpsPoint" onclick="undoGpsPoint()"></button>
+                <button type="button" class="btn-danger-soft" id="btnClearGpsPoints" onclick="clearGpsPoints()"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="total-box" id="measurePreviewBox" style="margin-bottom:10px;">-</div>
+          <button type="button" class="btn-primary" id="btnSaveMeasurement" onclick="saveMeasurement()"></button>
+        </div>
+
+        <div class="section-head" style="margin-top:12px;">
+          <h3 id="savedMeasureHeading"></h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-outline" style="width:auto; padding:5px 10px;" id="btnExportJson" onclick="exportMeasurementsJson()"></button>
+            <button type="button" class="btn-outline" style="width:auto; padding:5px 10px;" id="btnPrintMeasure" onclick="window.print()"></button>
+          </div>
+        </div>
+
+        <div id="savedMeasurementsList"></div>
+      </div>
+    </section>
+
     <div class="security-note" id="securityNote">🔒 ระบบป้องกันการคัดลอกข้อมูลเบื้องต้นเปิดใช้งานอยู่</div>
 
     <!-- Bottom Navigation -->
@@ -1201,7 +1499,7 @@
         heroCta: "+ เพิ่มแปลงเพาะปลูก",
         toolsHeading: "เครื่องมือ",
         toolPlan: "วางแผนปลูก<br>หมุนเวียน",
-        toolArea: "วัดพื้นที่เกษตร<br>(ตร.ม./ไร่/เอเคอร์)",
+        toolArea: "วัดพื้นที่เพาะปลูก<br>(ตร.ม./ไร่/เอเคอร์)",
         toolShop: "สินค้าเกษตร<br>& แปรรูป",
         toolIcs: "ดาวน์โหลด<br>ปฏิทิน (.ics)",
         toolKnowledge: "คลังความรู้<br>การปลูก",
@@ -1232,7 +1530,7 @@
         btnCalc: "คำนวณแผนการปลูก",
         btnSavePlot: "+ บันทึกลงรายการแปลงของฉัน",
         secResultTitle: "2. ผลลัพธ์พื้นที่ & ผลผลิต",
-        areaBtnLabel: "พื้นที่แปลงจากการคำนวณ (แตะเพื่อสลับหน่วย)",
+        areaBtnLabel: "พื้นที่แปลงจากการคำนวณ (แตะเพื่อเปิดหน้าวัดพื้นที่)",
         lblPlantsPerBatch: "ปลูกต่อรุ่น",
         everyDays: "ทุก {n} วัน",
         lblYieldPerHarvest: "ผลผลิตต่อรอบ",
@@ -1296,7 +1594,41 @@
         acreUnit: "เอเคอร์",
         batchPrefix: "รุ่น",
         icsSummary: "เริ่มเพาะ {crop} รุ่น {n} ({plants} ต้น, ~{kg} กก.)",
-        icsDesc: "วันเริ่มเพาะ: {sow} | วันปลูก: {plant} | วันเก็บผลผลิต: {harvest} | น้ำหนักคาดว่าจะได้รับ: {kg} กก."
+        icsDesc: "วันเริ่มเพาะ: {sow} | วันปลูก: {plant} | วันเก็บผลผลิต: {harvest} | น้ำหนักคาดว่าจะได้รับ: {kg} กก.",
+        /* Measure View (9 customization items) */
+        measureBackLabel: "กลับ",
+        measureTopTitle: "วัดพื้นที่เพาะปลูก",
+        measureHeroTitle: "วัดพื้นที่เพาะปลูกของคุณ",
+        measureHeroSub: "คำนวณพื้นที่เพาะปลูกของคุณ",
+        measureSelectPlaceholder: "เลือกพื้นที่เพาะปลูก",
+        btnMapMyAreaText: "ทำแผนที่เพาะปลูกของฉัน",
+        modeManual: "กรอกกว้าง × ยาว (ไวสุด)",
+        modeGps: "เดิน GPS ปักหมุด (Hybrid)",
+        lblMeasureName: "ชื่อพื้นที่เพาะปลูก",
+        measureNamePh: "เช่น แปลงกะหล่ำปลีทิศเหนือ",
+        lblRectWidth: "ความกว้าง (เมตร)",
+        lblRectLength: "ความยาว (เมตร)",
+        gpsStatusInit: "ปักหมุดอย่างน้อย 3 จุดเพื่อคำนวณพื้นที่จริง",
+        gpsPointsCount: "ปักแล้ว {n} จุด",
+        gpsNeedMore: "ต้องปักอย่างน้อย 3 จุดจึงจะคำนวณพื้นที่ได้",
+        gpsNotSupported: "เบราว์เซอร์นี้ไม่รองรับ GPS",
+        gpsDenied: "ไม่สามารถเข้าถึง GPS ได้ กรุณาใช้โหมดกรอกกว้าง × ยาว",
+        btnAddGpsPoint: "+ ปักจุด",
+        btnUndoGpsPoint: "ย้อนกลับ",
+        btnClearGpsPoints: "ล้างจุด",
+        measurePreview: "พื้นที่ประเมิน: {area}",
+        btnSaveMeasurement: "บันทึกการวัดไว้ในเครื่อง",
+        savedMeasureHeading: "การวัดพื้นที่เพาะปลูกที่บันทึกไว้",
+        savedMeasureEmpty: "การวัดพื้นที่เพาะปลูกที่บันทึกไว้ อยู่ที่นี่",
+        btnExportJson: "สำรองไฟล์",
+        btnPrintMeasure: "พิมพ์/PDF",
+        applyToPlanBtn: "นำไปวางแผนปลูก",
+        compareNone: "วางแผนก่อนเพื่อเทียบพื้นที่ หรือวัดพื้นที่ก่อนแล้วนำไปวางแผนปลูกได้เลย",
+        compareEnough: "เทียบกับแผน {crop} ({req} ไร่): พื้นที่เพียงพอ (เหลืออีก {diff} ไร่)",
+        compareShort: "เทียบกับแผน {crop} ({req} ไร่): ขาดอีก {diff} ไร่",
+        measureSavedToast: "บันทึกการวัดพื้นที่ในเครื่องแล้ว",
+        appliedToPlanToast: "ส่งพื้นที่ {rai} ไร่ไปคำนวณแผนปลูกแล้ว",
+        exportedJsonToast: "ดาวน์โหลดไฟล์สำรองในเครื่องแล้ว"
       },
       en: {
         welcome: "Welcome",
@@ -1310,7 +1642,7 @@
         heroCta: "+ Add Plot Plan",
         toolsHeading: "Tools",
         toolPlan: "Succession<br>Planner",
-        toolArea: "Plot Area<br>(m²/Rai/Acre)",
+        toolArea: "Measure Planting<br>Area",
         toolShop: "Agri Shop<br>& Processed",
         toolIcs: "Download<br>Calendar (.ics)",
         toolKnowledge: "Farming<br>Knowledge",
@@ -1341,7 +1673,7 @@
         btnCalc: "Calculate Plan",
         btnSavePlot: "+ Save to My Plots",
         secResultTitle: "2. Area & Yield Results",
-        areaBtnLabel: "Calculated Plot Area (tap to switch unit)",
+        areaBtnLabel: "Calculated Plot Area (tap to open area measurement)",
         lblPlantsPerBatch: "Plants / Batch",
         everyDays: "Every {n} days",
         lblYieldPerHarvest: "Yield / Harvest",
@@ -1405,7 +1737,41 @@
         acreUnit: "Acre",
         batchPrefix: "Batch",
         icsSummary: "Sow {crop} Batch {n} ({plants} plants, ~{kg} kg)",
-        icsDesc: "Sow: {sow} | Plant: {plant} | Harvest: {harvest} | Expected yield: {kg} kg"
+        icsDesc: "Sow: {sow} | Plant: {plant} | Harvest: {harvest} | Expected yield: {kg} kg",
+        /* Measure View */
+        measureBackLabel: "Back",
+        measureTopTitle: "Measure Planting Area",
+        measureHeroTitle: "Measure Your Planting Area",
+        measureHeroSub: "Calculate your planting area",
+        measureSelectPlaceholder: "Select planting area",
+        btnMapMyAreaText: "Map my planting area",
+        modeManual: "Width × Length (Fast)",
+        modeGps: "GPS Pins (Hybrid)",
+        lblMeasureName: "Planting Area Name",
+        measureNamePh: "e.g. North Cabbage Plot",
+        lblRectWidth: "Width (m)",
+        lblRectLength: "Length (m)",
+        gpsStatusInit: "Drop at least 3 pins to calculate real area",
+        gpsPointsCount: "{n} pins dropped",
+        gpsNeedMore: "Drop at least 3 pins to calculate area",
+        gpsNotSupported: "GPS is not supported in this browser",
+        gpsDenied: "GPS access failed; use Width × Length mode",
+        btnAddGpsPoint: "+ Pin",
+        btnUndoGpsPoint: "Undo",
+        btnClearGpsPoints: "Clear",
+        measurePreview: "Estimated area: {area}",
+        btnSaveMeasurement: "Save Measurement Locally",
+        savedMeasureHeading: "Saved planting area measurements",
+        savedMeasureEmpty: "Your saved planting area measurements will appear here.",
+        btnExportJson: "Backup",
+        btnPrintMeasure: "Print/PDF",
+        applyToPlanBtn: "Use in Crop Plan",
+        compareNone: "Plan a crop first to compare, or measure first and apply to your plan.",
+        compareEnough: "Vs {crop} plan ({req} Rai): Enough area (+{diff} Rai)",
+        compareShort: "Vs {crop} plan ({req} Rai): Short by {diff} Rai",
+        measureSavedToast: "Measurement saved on your device",
+        appliedToPlanToast: "Applied {rai} Rai to crop planner",
+        exportedJsonToast: "Local backup file downloaded"
       }
     };
 
@@ -1470,12 +1836,14 @@
 
     const SQM_PER_RAI = 1600;
     const SQM_PER_ACRE = 4046.8564224;
-    const AREA_MODES = ["all", "sqm", "rai", "acre"];
 
     let currentLang = "th";
     let shopCategory = "all";
-    let areaModeIdx = 0;
     let savedPlans = [];
+    let savedMeasurements = [];
+    let gpsPoints = [];
+    let measureMode = "manual";
+    let hybridPanelOpen = true;
     let latestPlan = null;
     let manualExpectedYield = null;
     let toastTimer = null;
@@ -1534,7 +1902,13 @@
       document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
       document.getElementById("tab-" + tabName).classList.add("active");
-      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
+      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (navBtn) navBtn.classList.add("active");
+      if (tabName === "measure") {
+        syncMeasureSelect();
+        updateMeasureCompareBanner();
+        previewManualArea();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1542,6 +1916,8 @@
       document.documentElement.lang = currentLang;
       document.getElementById("langThBtn").classList.toggle("active", currentLang === "th");
       document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
+      document.getElementById("mLangThBtn").classList.toggle("active", currentLang === "th");
+      document.getElementById("mLangEnBtn").classList.toggle("active", currentLang === "en");
 
       const mapText = {
         headerWelcome: "welcome",
@@ -1612,7 +1988,25 @@
         navPlots: "navPlots",
         navShop: "navShop",
         navKnowledge: "navKnowledge",
-        navAccount: "navAccount"
+        navAccount: "navAccount",
+        measureBackLabel: "measureBackLabel",
+        measureTopTitle: "measureTopTitle",
+        measureHeroTitle: "measureHeroTitle",
+        measureHeroSub: "measureHeroSub",
+        measureSelectPlaceholder: "measureSelectPlaceholder",
+        btnMapMyAreaText: "btnMapMyAreaText",
+        modeManualBtn: "modeManual",
+        modeGpsBtn: "modeGps",
+        lblMeasureName: "lblMeasureName",
+        lblRectWidth: "lblRectWidth",
+        lblRectLength: "lblRectLength",
+        btnAddGpsPoint: "btnAddGpsPoint",
+        btnUndoGpsPoint: "btnUndoGpsPoint",
+        btnClearGpsPoints: "btnClearGpsPoints",
+        btnSaveMeasurement: "btnSaveMeasurement",
+        savedMeasureHeading: "savedMeasureHeading",
+        btnExportJson: "btnExportJson",
+        btnPrintMeasure: "btnPrintMeasure"
       };
 
       Object.entries(mapText).forEach(([id, key]) => {
@@ -1646,6 +2040,7 @@
       });
 
       document.getElementById("authName").placeholder = t("authNamePh");
+      document.getElementById("measurePlotName").placeholder = t("measureNamePh");
       document.getElementById("notifBtn").title = t("noNotif");
       updateLiveClock();
     }
@@ -1658,6 +2053,10 @@
       renderSaved();
       renderProducts();
       updateAuthUI();
+      syncMeasureSelect();
+      updateMeasureCompareBanner();
+      renderMeasurements();
+      previewManualArea();
     }
 
     function setShopCategory(cat) {
@@ -1701,29 +2100,10 @@
       };
     }
 
-    function cycleAreaDisplay() {
-      areaModeIdx = (areaModeIdx + 1) % AREA_MODES.length;
-      if (latestPlan) updateAreaButton(latestPlan.sqm);
-    }
-
     function updateAreaButton(sqm) {
       const a = formatAreas(sqm);
-      const mode = AREA_MODES[areaModeIdx];
-      const mainEl = document.getElementById("areaBtnMain");
-      const subEl = document.getElementById("areaBtnSub");
-      if (mode === "sqm") {
-        mainEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
-        subEl.textContent = `${a.rai} ${t("raiUnit")} / ${a.acre} ${t("acreUnit")}`;
-      } else if (mode === "rai") {
-        mainEl.textContent = `${a.rai} ${t("raiUnit")}`;
-        subEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
-      } else if (mode === "acre") {
-        mainEl.textContent = `${a.acre} ${t("acreUnit")}`;
-        subEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
-      } else {
-        mainEl.textContent = `${a.sqmStr} ${t("sqmUnit")}`;
-        subEl.textContent = `${a.rai} ${t("raiUnit")} • ${a.acre} ${t("acreUnit")}`;
-      }
+      document.getElementById("areaBtnMain").textContent = `${a.sqmStr} ${t("sqmUnit")}`;
+      document.getElementById("areaBtnSub").textContent = `${a.rai} ${t("raiUnit")} • ${a.acre} ${t("acreUnit")}`;
     }
 
     function populateCropOptions(selectedId) {
@@ -1821,6 +2201,7 @@
         rows,
         startDate
       };
+      updateMeasureCompareBanner();
     }
 
     function escapeICSText(str) {
@@ -1897,6 +2278,203 @@
       sum.innerHTML = `<div class="total-box">${t("totalSummary", { plants: totalPlants, kg: formatDec2(totalKg), area: formatAreas(totalSqm).inline })}</div>`;
     }
 
+    /* Hybrid Area Measurement Logic */
+    function toggleHybridPanel() {
+      hybridPanelOpen = !hybridPanelOpen;
+      document.getElementById("hybridPanel").style.display = hybridPanelOpen ? "block" : "none";
+      document.getElementById("btnToggleMapPanel").classList.toggle("active", hybridPanelOpen);
+    }
+
+    function setMeasureMode(mode) {
+      measureMode = mode;
+      document.getElementById("modeManualBtn").classList.toggle("active", mode === "manual");
+      document.getElementById("modeGpsBtn").classList.toggle("active", mode === "gps");
+      document.getElementById("manualMeasureFields").style.display = mode === "manual" ? "block" : "none";
+      document.getElementById("gpsMeasureFields").style.display = mode === "gps" ? "block" : "none";
+      previewManualArea();
+    }
+
+    function computePolygonSqm(pts) {
+      if (!pts || pts.length < 3) return 0;
+      const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length;
+      const rad = Math.PI / 180;
+      const mPerLat = 111132.92;
+      const mPerLng = 111412.84 * Math.cos(lat0 * rad);
+      const xy = pts.map(p => ({ x: (p.lng - pts[0].lng) * mPerLng, y: (p.lat - pts[0].lat) * mPerLat }));
+      let area2 = 0;
+      for (let i = 0; i < xy.length; i++) {
+        const j = (i + 1) % xy.length;
+        area2 += xy[i].x * xy[j].y - xy[j].x * xy[i].y;
+      }
+      return Math.abs(area2) / 2;
+    }
+
+    function getCurrentMeasuredSqm() {
+      if (measureMode === "gps") return computePolygonSqm(gpsPoints);
+      const w = Math.max(0, Number(document.getElementById("rectWidthM").value) || 0);
+      const l = Math.max(0, Number(document.getElementById("rectLengthM").value) || 0);
+      return w * l;
+    }
+
+    function previewManualArea() {
+      const sqm = getCurrentMeasuredSqm();
+      document.getElementById("measurePreviewBox").textContent = t("measurePreview", { area: formatAreas(sqm).inline });
+      if (measureMode === "gps") {
+        document.getElementById("gpsStatusText").textContent = gpsPoints.length >= 3
+          ? t("gpsPointsCount", { n: gpsPoints.length })
+          : t("gpsNeedMore");
+        document.getElementById("gpsPointsList").textContent = gpsPoints.length
+          ? gpsPoints.map((p, i) => `#${i + 1} (${p.lat.toFixed(5)}, ${p.lng.toFixed(5)})`).join(" • ")
+          : t("gpsStatusInit");
+      }
+    }
+
+    function addGpsPoint() {
+      if (!navigator.geolocation) {
+        showToast(t("gpsNotSupported"));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          gpsPoints.push({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+          previewManualArea();
+        },
+        () => showToast(t("gpsDenied")),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function undoGpsPoint() {
+      gpsPoints.pop();
+      previewManualArea();
+    }
+
+    function clearGpsPoints() {
+      gpsPoints = [];
+      previewManualArea();
+    }
+
+    function saveMeasurement() {
+      const sqm = Number(getCurrentMeasuredSqm().toFixed(2));
+      const name = document.getElementById("measurePlotName").value.trim() || t("measureNamePh");
+      const item = {
+        id: String(Date.now()),
+        name,
+        mode: measureMode,
+        sqm,
+        pointsCount: measureMode === "gps" ? gpsPoints.length : 0,
+        dateISO: getTodayISO()
+      };
+      savedMeasurements.unshift(item);
+      localStorage.setItem("fp_measurements", JSON.stringify(savedMeasurements));
+      syncMeasureSelect(item.id);
+      renderMeasurements();
+      updateMeasureCompareBanner();
+      showToast(t("measureSavedToast"));
+    }
+
+    function removeMeasurement(id) {
+      savedMeasurements = savedMeasurements.filter(m => m.id !== id);
+      localStorage.setItem("fp_measurements", JSON.stringify(savedMeasurements));
+      syncMeasureSelect();
+      renderMeasurements();
+      updateMeasureCompareBanner();
+    }
+
+    function syncMeasureSelect(selectedId) {
+      const sel = document.getElementById("measurePlotSelect");
+      const prev = selectedId || sel.value;
+      sel.innerHTML = `<option value="">${t("measureSelectPlaceholder")}</option>`;
+      savedMeasurements.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = `${m.name} (${formatDec2(m.sqm / SQM_PER_RAI)} ${t("raiUnit")})`;
+        sel.appendChild(opt);
+      });
+      if (prev) sel.value = prev;
+    }
+
+    function updateMeasureCompareBanner() {
+      const banner = document.getElementById("measureCompareBanner");
+      if (!latestPlan) {
+        banner.textContent = t("compareNone");
+        return;
+      }
+      const selId = document.getElementById("measurePlotSelect").value;
+      const chosen = savedMeasurements.find(m => m.id === selId);
+      const measuredSqm = chosen ? chosen.sqm : (savedMeasurements[0] ? savedMeasurements[0].sqm : 0);
+      const reqRai = latestPlan.sqm / SQM_PER_RAI;
+      const haveRai = measuredSqm / SQM_PER_RAI;
+      const diff = haveRai - reqRai;
+      if (diff >= 0) {
+        banner.textContent = t("compareEnough", {
+          crop: latestPlan.cropName,
+          req: formatDec2(reqRai),
+          diff: formatDec2(diff)
+        });
+      } else {
+        banner.textContent = t("compareShort", {
+          crop: latestPlan.cropName,
+          req: formatDec2(reqRai),
+          diff: formatDec2(Math.abs(diff))
+        });
+      }
+    }
+
+    function applyMeasurementToPlan(sqm) {
+      const crop = CROPS.find(c => c.id === document.getElementById("cropSelect").value) || CROPS[0];
+      const spacingSqm = Math.pow(crop.spacingCm / 100, 2);
+      const maxPlants = Math.max(1, Math.floor(sqm / spacingSqm));
+      const interval = getSelectedIntervalDays();
+      const bufferPct = Math.max(0, Number(document.getElementById("bufferRate").value) || 0);
+      const estYield = Number((maxPlants * crop.yieldKg * (1 - bufferPct / 100)).toFixed(2));
+      document.getElementById("annualDemand").value = formatDec2(estYield);
+      manualExpectedYield = estYield;
+      calculatePlan(false);
+      switchTab("plots");
+      showToast(t("appliedToPlanToast", { rai: formatDec2(sqm / SQM_PER_RAI) }));
+    }
+
+    function exportMeasurementsJson() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), measurements: savedMeasurements }, null, 2);
+      const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `farmerplan-areas-${getTodayISO()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(t("exportedJsonToast"));
+    }
+
+    function renderMeasurements() {
+      const box = document.getElementById("savedMeasurementsList");
+      if (!savedMeasurements.length) {
+        box.innerHTML = `<div class="saved-measure-empty"><div class="empty-badge-icon">📐</div><div>${t("savedMeasureEmpty")}</div></div>`;
+        return;
+      }
+      box.innerHTML = savedMeasurements.map(m => {
+        const a = formatAreas(m.sqm);
+        return `
+          <div class="saved-measure-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <strong style="font-size:0.95rem;">${m.name}</strong>
+                <div style="font-size:0.78rem; color:var(--primary); font-weight:700; margin-top:2px;">${a.inline}</div>
+                <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">${m.mode === "gps" ? "GPS (" + m.pointsCount + ")" : "W×L"} • ${m.dateISO}</div>
+              </div>
+              <button class="btn-danger-soft" onclick="removeMeasurement('${m.id}')">${t("delBtn")}</button>
+            </div>
+            <div class="measure-actions-row">
+              <button class="btn-outline" onclick="applyMeasurementToPlan(${m.sqm})">${t("applyToPlanBtn")}</button>
+              <button class="btn-outline" onclick="window.print()">${t("btnPrintMeasure")}</button>
+              <button class="btn-outline" onclick="exportMeasurementsJson()">${t("btnExportJson")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderProducts() {
       const list = shopCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.catKey === shopCategory);
       document.getElementById("productGrid").innerHTML = list.map(p => `
@@ -1947,12 +2525,17 @@
     // Init
     document.getElementById("startDate").value = getTodayISO();
     try { savedPlans = JSON.parse(localStorage.getItem("fp_saved") || "[]"); } catch(e) {}
+    try { savedMeasurements = JSON.parse(localStorage.getItem("fp_measurements") || "[]"); } catch(e) {}
     applyLanguageUI();
     populateCropOptions("cabbage");
     calculatePlan(true);
     renderSaved();
     renderProducts();
     updateAuthUI();
+    syncMeasureSelect();
+    renderMeasurements();
+    updateMeasureCompareBanner();
+    previewManualArea();
     updateLiveClock();
     setInterval(updateLiveClock, 1000);
     initVisitorCounter();
