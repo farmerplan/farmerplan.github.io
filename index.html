@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans+Lao:wght@400;600&family=Noto+Sans+Myanmar:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: system-ui, -apple-system, 'Noto Sans Thai', 'Noto Sans TC', 'Noto Sans Lao', 'Noto Sans Khmer', 'Noto Sans Myanmar', sans-serif;
+  }
+</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noarchive, noimageindex" />
@@ -30,6 +38,51 @@
     }
 
     body {
+      <div class="fp-topbar" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:10px 12px; background:#f8faf8; border:1px solid #d9e6d9; border-radius:10px; margin-bottom:14px;">
+  <!-- เลือกภาษา -->
+  <label style="display:flex; align-items:center; gap:6px; font-size:14px;">
+    <span>🌐</span>
+    <select id="fpLangSelect" aria-label="Language" style="padding:6px 8px; border-radius:6px; border:1px solid #c5d6c5;">
+      <option value="th">ไทย (TH)</option>
+      <option value="en">English (EN)</option>
+      <option value="zh-TW">繁體中文 (TW)</option>
+      <option value="vi">Tiếng Việt (VI)</option>
+      <option value="id">Bahasa Indonesia (ID)</option>
+      <option value="ms">Bahasa Melayu (MS)</option>
+      <option value="lo">ລາວ (LO)</option>
+      <option value="km">ខ្មែរ (KM)</option>
+      <option value="my">မြန်မာ (MY)</option>
+      <option value="tl">Filipino (TL)</option>
+    </select>
+  </label>
+
+  <!-- เลือกหน่วยพื้นที่ -->
+  <label style="display:flex; align-items:center; gap:6px; font-size:14px;">
+    <span data-i18n="unitLabel">หน่วยพื้นที่:</span>
+    <select id="fpUnitSelect" aria-label="Area Unit" style="padding:6px 8px; border-radius:6px; border:1px solid #c5d6c5;">
+      <option value="sqm">m²</option>
+      <option value="ha">ha (Hectare)</option>
+      <option value="rai">ไร่ (Rai - TH)</option>
+      <option value="acre">Acre (US/UK)</option>
+      <option value="fen">分 (Fen - TW)</option>
+      <option value="ping">坪 (Ping - TW/JP)</option>
+      <option value="custom" data-i18n="unitCustom">กำหนดเอง (Custom)</option>
+    </select>
+  </label>
+
+  <!-- ช่องกรอกหน่วยกำหนดเอง (จะโชว์เฉพาะตอนเลือก Custom) -->
+  <div id="fpCustomUnitBox" style="display:none; width:100%; gap:6px; flex-wrap:wrap; align-items:center; margin-top:4px; font-size:13px;">
+    <input id="fpCustomUnitName" type="text" placeholder="Unit name (e.g. งาน, sào)" style="padding:5px 8px; border-radius:6px; border:1px solid #c5d6c5; width:140px;">
+    <span>1 =</span>
+    <input id="fpCustomUnitSqm" type="number" step="any" min="0.0001" placeholder="m²" style="padding:5px 8px; border-radius:6px; border:1px solid #c5d6c5; width:100px;">
+    <span>m²</span>
+    <button id="fpSaveCustomUnit" type="button" data-i18n="saveBtn" style="padding:5px 10px; border-radius:6px; border:none; background:#2e7d32; color:#fff; cursor:pointer;">บันทึก</button>
+  </div>
+</div>
+
+<!-- ตัวอย่างจุดแสดงผลที่ใช้ data-i18n (เอาไปแปะใส่แท็กเดิมในเว็บคุณได้เลย) -->
+<h2 data-i18n="appTitle">FarmerPlan — วางแผนการปลูก</h2>
+<p data-i18n="appSubtitle">คำนวณพื้นที่ จำนวนต้น และวันเก็บเกี่ยว ฟรี</p>
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
       background: #e8eee8;
@@ -2918,5 +2971,290 @@
       calculatePlan(false);
     });
   </script>
+  <script>
+// 1. ตารางตัวคูณหน่วยพื้นที่ (อิงฐานกลาง 1 unit = X m²)
+const FP_AREA_UNITS = {
+  sqm:  { label: 'm²',    sqm: 1 },
+  ha:   { label: 'ha',    sqm: 10000 },
+  rai:  { label: 'ไร่',    sqm: 1600 },
+  acre: { label: 'Acre',  sqm: 4046.8564224 },
+  fen:  { label: '分',     sqm: 969.917 },
+  ping: { label: '坪',     sqm: 3.305785 }
+};
+
+// 2. หน่วยพื้นที่เริ่มต้นที่แนะนำตามภาษา (ผู้ใช้ยังเปลี่ยนแยกทีหลังได้ตลอด)
+const FP_DEFAULT_UNIT_BY_LANG = {
+  'th': 'rai',
+  'en': 'acre',
+  'zh-TW': 'fen',
+  'vi': 'ha',
+  'id': 'ha',
+  'ms': 'acre',
+  'lo': 'rai',
+  'km': 'ha',
+  'my': 'acre',
+  'tl': 'ha'
+};
+
+// 3. คำแปล 10 ภาษา (เพิ่มคีย์ใหม่ได้เรื่อยๆ)
+const FP_TRANSLATIONS = {
+  'th': {
+    appTitle: 'FarmerPlan — วางแผนการปลูก',
+    appSubtitle: 'คำนวณพื้นที่ จำนวนต้น และวันเก็บเกี่ยว ฟรี',
+    unitLabel: 'หน่วยพื้นที่:',
+    unitCustom: 'กำหนดเอง (Custom)',
+    saveBtn: 'บันทึก',
+    calcBtn: 'คำนวณแผนการปลูก',
+    areaLabel: 'พื้นที่เพาะปลูก',
+    plantCount: 'จำนวนต้นโดยประมาณ',
+    harvestDate: 'วันเก็บเกี่ยวคาดการณ์',
+    exportIcs: 'ดาวน์โหลดปฏิทิน (.ics)',
+    printBtn: 'พิมพ์ / บันทึก PDF',
+    measureBtn: 'วัดพื้นที่ (Hybrid / GPS)',
+    marketTitle: 'ตลาดเกษตร (ฝากขายฟรี)'
+  },
+  'en': {
+    appTitle: 'FarmerPlan — Crop Planner',
+    appSubtitle: 'Calculate area, plant count, and harvest dates for free',
+    unitLabel: 'Area unit:',
+    unitCustom: 'Custom unit',
+    saveBtn: 'Save',
+    calcBtn: 'Calculate Plan',
+    areaLabel: 'Planting Area',
+    plantCount: 'Estimated Plants',
+    harvestDate: 'Expected Harvest Date',
+    exportIcs: 'Download Calendar (.ics)',
+    printBtn: 'Print / Save PDF',
+    measureBtn: 'Measure Area (Hybrid / GPS)',
+    marketTitle: 'Farm Market (Free Listing)'
+  },
+  'zh-TW': {
+    appTitle: 'FarmerPlan — 作物種植規劃',
+    appSubtitle: '免費計算種植面積、株數與採收日期',
+    unitLabel: '面積單位：',
+    unitCustom: '自訂單位',
+    saveBtn: '儲存',
+    calcBtn: '計算種植計畫',
+    areaLabel: '種植面積',
+    plantCount: '預估株數',
+    harvestDate: '預計採收日',
+    exportIcs: '下載行事曆 (.ics)',
+    printBtn: '列印 / 儲存 PDF',
+    measureBtn: '測量面積 (手動 / GPS)',
+    marketTitle: '農產市集 (免費刊登)'
+  },
+  'vi': {
+    appTitle: 'FarmerPlan — Lập Kế Hoạch Trồng Trọt',
+    appSubtitle: 'Tính diện tích, số lượng cây và ngày thu hoạch miễn phí',
+    unitLabel: 'Đơn vị diện tích:',
+    unitCustom: 'Tự nhập đơn vị',
+    saveBtn: 'Lưu',
+    calcBtn: 'Tính kế hoạch',
+    areaLabel: 'Diện tích trồng',
+    plantCount: 'Số cây dự kiến',
+    harvestDate: 'Ngày thu hoạch dự kiến',
+    exportIcs: 'Tải lịch (.ics)',
+    printBtn: 'In / Lưu PDF',
+    measureBtn: 'Đo diện tích (Thủ công / GPS)',
+    marketTitle: 'Chợ Nông Sản (Đăng miễn phí)'
+  },
+  'id': {
+    appTitle: 'FarmerPlan — Perencana Tanam',
+    appSubtitle: 'Hitung luas lahan, jumlah tanaman, dan jadwal panen gratis',
+    unitLabel: 'Satuan luas:',
+    unitCustom: 'Satuan khusus',
+    saveBtn: 'Simpan',
+    calcBtn: 'Hitung Rencana',
+    areaLabel: 'Luas Lahan',
+    plantCount: 'Perkiraan Jumlah Tanaman',
+    harvestDate: 'Perkiraan Tanggal Panen',
+    exportIcs: 'Unduh Kalender (.ics)',
+    printBtn: 'Cetak / Simpan PDF',
+    measureBtn: 'Ukur Lahan (Manual / GPS)',
+    marketTitle: 'Pasar Tani (Iklan Gratis)'
+  },
+  'ms': {
+    appTitle: 'FarmerPlan — Perancang Tanaman',
+    appSubtitle: 'Kira keluasan, bilangan pokok dan tarikh tuai secara percuma',
+    unitLabel: 'Unit keluasan:',
+    unitCustom: 'Unit tersuai',
+    saveBtn: 'Simpan',
+    calcBtn: 'Kira Pelan',
+    areaLabel: 'Keluasan Tanaman',
+    plantCount: 'Anggaran Bilangan Pokok',
+    harvestDate: 'Jangkaan Tarikh Tuai',
+    exportIcs: 'Muat Turun Kalendar (.ics)',
+    printBtn: 'Cetak / Simpan PDF',
+    measureBtn: 'Ukur Kawasan (Manual / GPS)',
+    marketTitle: 'Pasar Tani (Iklan Percuma)'
+  },
+  'lo': {
+    appTitle: 'FarmerPlan — ວາງແຜນການປູກ',
+    appSubtitle: 'ຄຳນວນເນື້ອທີ່, ຈຳນວນຕົ້ນ ແລະ ມື້ເກັບກ່ຽວ ຟຣີ',
+    unitLabel: 'ໜ່ວຍເນື້ອທີ່:',
+    unitCustom: 'ກຳນົດເອງ',
+    saveBtn: 'ບັນທຶກ',
+    calcBtn: 'ຄຳນວນແຜນການປູກ',
+    areaLabel: 'ເນື້ອທີ່ປູກ',
+    plantCount: 'ຈຳນວນຕົ້ນໂດຍປະມານ',
+    harvestDate: 'ມື້ເກັບກ່ຽວຄາດຄະເນ',
+    exportIcs: 'ດາວໂຫຼດປະຕິທິນ (.ics)',
+    printBtn: 'ພິມ / ບັນທຶກ PDF',
+    measureBtn: 'ວັດແທກເນື້ອທີ່ (Manual / GPS)',
+    marketTitle: 'ຕະຫຼາດກະສິກຳ (ຝາກຂາຍຟຣີ)'
+  },
+  'km': {
+    appTitle: 'FarmerPlan — ផែនការដាំដុះ',
+    appSubtitle: 'គណនាផ្ទៃដី ចំនួនដើម និងថ្ងៃប្រមូលផល ដោយឥតគិតថ្លៃ',
+    unitLabel: 'ឯកតាផ្ទៃដី:',
+    unitCustom: 'កំណត់ដោយខ្លួនឯង',
+    saveBtn: 'រក្សាទុក',
+    calcBtn: 'គណនាផែនការ',
+    areaLabel: 'ផ្ទៃដីដាំដុះ',
+    plantCount: 'ចំនួនដើមប៉ាន់ស្មាន',
+    harvestDate: 'ថ្ងៃប្រមូលផលរំពឹងទុក',
+    exportIcs: 'ទាញយកប្រតិទិន (.ics)',
+    printBtn: 'បោះពុម្ព / រក្សាទុក PDF',
+    measureBtn: 'វាស់ផ្ទៃដី (Manual / GPS)',
+    marketTitle: 'ផ្សារកសិកម្ម (ដាក់លក់ឥតគិតថ្លៃ)'
+  },
+  'my': {
+    appTitle: 'FarmerPlan — စိုက်ပျိုးရေးစီမံချက်',
+    appSubtitle: 'ဧရိယာ၊ အပင်အရေအတွက်နှင့် ရိတ်သိမ်းမည့်ရက်ကို အခမဲ့တွက်ချက်ပါ',
+    unitLabel: 'ဧရိယာယူနစ်:',
+    unitCustom: 'စိတ်ကြိုက်ယူနစ်',
+    saveBtn: 'သိမ်းဆည်းမည်',
+    calcBtn: 'စီမံချက်တွက်ချက်မည်',
+    areaLabel: 'စိုက်ပျိုးဧရိယာ',
+    plantCount: 'ခန့်မှန်းအပင်အရေအတွက်',
+    harvestDate: 'ခန့်မှန်းရိတ်သိမ်းရက်',
+    exportIcs: 'ပြက္ခဒိန်ဒေါင်းလုဒ် (.ics)',
+    printBtn: 'ပုံနှိပ် / PDF သိမ်းမည်',
+    measureBtn: 'ဧရိယာတိုင်းတာမည် (Manual / GPS)',
+    marketTitle: 'စိုက်ပျိုးရေးဈေးကွက် (အခမဲ့)'
+  },
+  'tl': {
+    appTitle: 'FarmerPlan — Plano sa Pagtatanim',
+    appSubtitle: 'Libreng kalkulahin ang sukat, dami ng tanim, at araw ng ani',
+    unitLabel: 'Yunit ng sukat:',
+    unitCustom: 'Sariling yunit',
+    saveBtn: 'I-save',
+    calcBtn: 'Kalkulahin ang Plano',
+    areaLabel: 'Sukat ng Taniman',
+    plantCount: 'Tinatayang Dami ng Tanim',
+    harvestDate: 'Inaasahang Araw ng Ani',
+    exportIcs: 'I-download ang Kalendaryo (.ics)',
+    printBtn: 'I-print / I-save PDF',
+    measureBtn: 'Sukatin ang Lupa (Manual / GPS)',
+    marketTitle: 'Pamilihang Bukid (Libre)'
+  }
+};
+
+// 4. ฟังก์ชันเดาภาษาเริ่มต้นจากเครื่องผู้ใช้ (ถ้าเคยเลือกเองจะจำค่าไว้)
+function fpDetectInitialLang() {
+  const saved = localStorage.getItem('fp_lang');
+  if (saved && FP_TRANSLATIONS[saved]) return saved;
+
+  const langs = navigator.languages || [navigator.language || 'en'];
+  for (const raw of langs) {
+    const code = raw.toLowerCase();
+    if (code.startsWith('th')) return 'th';
+    if (code.startsWith('zh-tw') || code.startsWith('zh-hk') || code.startsWith('zh-hant')) return 'zh-TW';
+    if (code.startsWith('vi')) return 'vi';
+    if (code.startsWith('id')) return 'id';
+    if (code.startsWith('ms')) return 'ms';
+    if (code.startsWith('lo')) return 'lo';
+    if (code.startsWith('km')) return 'km';
+    if (code.startsWith('my')) return 'my';
+    if (code.startsWith('tl') || code.startsWith('fil')) return 'tl';
+    if (code.startsWith('en')) return 'en';
+  }
+  return 'en'; // Fallback สากล
+}
+
+// 5. ฟังก์ชันอัปเดตข้อความทั้งหน้า
+function fpApplyLang(lang) {
+  const dict = FP_TRANSLATIONS[lang] || FP_TRANSLATIONS['en'];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+}
+
+// 6. ฟังก์ชันแปลงพื้นที่จาก ตารางเมตร (m²) เป็นหน่วยที่ผู้ใช้เลือก
+function fpFormatArea(sqmValue) {
+  const unitKey = localStorage.getItem('fp_area_unit') || 'sqm';
+  if (unitKey === 'custom') {
+    const name = localStorage.getItem('fp_custom_unit_name') || 'unit';
+    const factor = parseFloat(localStorage.getItem('fp_custom_unit_sqm')) || 1;
+    const val = sqmValue / factor;
+    return `${val.toFixed(2)} ${name} (${sqmValue.toFixed(2)} m²)`;
+  }
+  const u = FP_AREA_UNITS[unitKey] || FP_AREA_UNITS.sqm;
+  if (unitKey === 'sqm') return `${sqmValue.toFixed(2)} m²`;
+  return `${(sqmValue / u.sqm).toFixed(2)} ${u.label} (${sqmValue.toFixed(2)} m²)`;
+}
+
+// 7. ผูกการทำงานกับปุ่มเลือกบนหน้าเว็บ
+(function initFarmerPlanI18n() {
+  const langSelect = document.getElementById('fpLangSelect');
+  const unitSelect = document.getElementById('fpUnitSelect');
+  const customBox = document.getElementById('fpCustomUnitBox');
+  const customName = document.getElementById('fpCustomUnitName');
+  const customSqm = document.getElementById('fpCustomUnitSqm');
+  const saveCustomBtn = document.getElementById('fpSaveCustomUnit');
+
+  // ตั้งค่าภาษาเริ่มต้น
+  const initialLang = fpDetectInitialLang();
+  if (langSelect) langSelect.value = initialLang;
+  fpApplyLang(initialLang);
+
+  // ตั้งค่าหน่วยพื้นที่เริ่มต้น
+  let initialUnit = localStorage.getItem('fp_area_unit');
+  if (!initialUnit) {
+    initialUnit = FP_DEFAULT_UNIT_BY_LANG[initialLang] || 'sqm';
+    localStorage.setItem('fp_area_unit', initialUnit);
+  }
+  if (unitSelect) unitSelect.value = initialUnit;
+  if (customBox) customBox.style.display = (initialUnit === 'custom') ? 'flex' : 'none';
+  if (customName) customName.value = localStorage.getItem('fp_custom_unit_name') || '';
+  if (customSqm) customSqm.value = localStorage.getItem('fp_custom_unit_sqm') || '';
+
+  // เมื่อผู้ใช้เปลี่ยนภาษา
+  langSelect?.addEventListener('change', (e) => {
+    const newLang = e.target.value;
+    localStorage.setItem('fp_lang', newLang);
+    // ถ้ายังไม่เคยล็อกหน่วยพื้นที่เอง ให้สลับหน่วยแนะนำตามภาษาให้ด้วย
+    if (!localStorage.getItem('fp_unit_locked')) {
+      const suggested = FP_DEFAULT_UNIT_BY_LANG[newLang] || 'sqm';
+      localStorage.setItem('fp_area_unit', suggested);
+      if (unitSelect) unitSelect.value = suggested;
+      if (customBox) customBox.style.display = 'none';
+    }
+    fpApplyLang(newLang);
+  });
+
+  // เมื่อผู้ใช้เปลี่ยนหน่วยพื้นที่
+  unitSelect?.addEventListener('change', (e) => {
+    const u = e.target.value;
+    localStorage.setItem('fp_area_unit', u);
+    localStorage.setItem('fp_unit_locked', '1');
+    if (customBox) customBox.style.display = (u === 'custom') ? 'flex' : 'none';
+    // เรียกฟังก์ชันคำนวณใหม่ของคุณตรงนี้ได้ เช่น if (typeof recalculate === 'function') recalculate();
+  });
+
+  // เมื่อบันทึกหน่วยกำหนดเอง
+  saveCustomBtn?.addEventListener('click', () => {
+    const name = (customName?.value || '').trim();
+    const sqm = parseFloat(customSqm?.value);
+    if (!name || isNaN(sqm) || sqm <= 0) return;
+    localStorage.setItem('fp_custom_unit_name', name);
+    localStorage.setItem('fp_custom_unit_sqm', String(sqm));
+    localStorage.setItem('fp_area_unit', 'custom');
+    localStorage.setItem('fp_unit_locked', '1');
+  });
+})();
+      </script>
 </body>
 </html>
