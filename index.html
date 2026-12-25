@@ -1141,6 +1141,51 @@
   </style>
 </head>
 <body>
+  <div class="fp-topbar" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:10px 12px; background:#f8faf8; border:1px solid #d9e6d9; border-radius:10px; margin-bottom:14px;">
+  <!-- เลือกภาษา -->
+  <label style="display:flex; align-items:center; gap:6px; font-size:14px;">
+    <span>🌐</span>
+    <select id="fpLangSelect" aria-label="Language" style="padding:6px 8px; border-radius:6px; border:1px solid #c5d6c5;">
+      <option value="th">ไทย (TH)</option>
+      <option value="en">English (EN)</option>
+      <option value="zh-TW">繁體中文 (TW)</option>
+      <option value="vi">Tiếng Việt (VI)</option>
+      <option value="id">Bahasa Indonesia (ID)</option>
+      <option value="ms">Bahasa Melayu (MS)</option>
+      <option value="lo">ລາວ (LO)</option>
+      <option value="km">ខ្មែរ (KM)</option>
+      <option value="my">မြန်မာ (MY)</option>
+      <option value="tl">Filipino (TL)</option>
+    </select>
+  </label>
+
+  <!-- เลือกหน่วยพื้นที่ -->
+  <label style="display:flex; align-items:center; gap:6px; font-size:14px;">
+    <span data-i18n="unitLabel">หน่วยพื้นที่:</span>
+    <select id="fpUnitSelect" aria-label="Area Unit" style="padding:6px 8px; border-radius:6px; border:1px solid #c5d6c5;">
+      <option value="sqm">m²</option>
+      <option value="ha">ha (Hectare)</option>
+      <option value="rai">ไร่ (Rai - TH)</option>
+      <option value="acre">Acre (US/UK)</option>
+      <option value="fen">分 (Fen - TW)</option>
+      <option value="ping">坪 (Ping - TW/JP)</option>
+      <option value="custom" data-i18n="unitCustom">กำหนดเอง (Custom)</option>
+    </select>
+  </label>
+
+  <!-- ช่องกรอกหน่วยกำหนดเอง (จะโชว์เฉพาะตอนเลือก Custom) -->
+  <div id="fpCustomUnitBox" style="display:none; width:100%; gap:6px; flex-wrap:wrap; align-items:center; margin-top:4px; font-size:13px;">
+    <input id="fpCustomUnitName" type="text" placeholder="Unit name (e.g. งาน, sào)" style="padding:5px 8px; border-radius:6px; border:1px solid #c5d6c5; width:140px;">
+    <span>1 =</span>
+    <input id="fpCustomUnitSqm" type="number" step="any" min="0.0001" placeholder="m²" style="padding:5px 8px; border-radius:6px; border:1px solid #c5d6c5; width:100px;">
+    <span>m²</span>
+    <button id="fpSaveCustomUnit" type="button" data-i18n="saveBtn" style="padding:5px 10px; border-radius:6px; border:none; background:#2e7d32; color:#fff; cursor:pointer;">บันทึก</button>
+  </div>
+</div>
+
+<!-- ตัวอย่างจุดแสดงผลที่ใช้ data-i18n (เอาไปแปะใส่แท็กเดิมในเว็บคุณได้เลย) -->
+<h2 data-i18n="appTitle">FarmerPlan — วางแผนการปลูก</h2>
+<p data-i18n="appSubtitle">คำนวณพื้นที่ จำนวนต้น และวันเก็บเกี่ยว ฟรี</p>
   <div class="app-shell">
     <!-- Top Header -->
     <header class="top-header">
